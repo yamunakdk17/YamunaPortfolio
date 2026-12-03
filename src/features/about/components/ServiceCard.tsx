@@ -1,0 +1,41 @@
+import Image from 'next/image';
+
+export type ServiceCardProps = {
+  title: string;
+  description: string;
+  tags: string[];
+  image: string;
+  imageAlt: string;
+};
+
+export default function ServiceCard({ title, description, tags, image, imageAlt }: ServiceCardProps) {
+  return (
+    <article className="relative h-[560px] w-full max-w-[380px] overflow-hidden rounded-[28px] border border-black/10 bg-white text-[#1b1622] dark:border-white/10 dark:bg-[#16171b] dark:text-white">
+      <div className="relative z-10 flex flex-col items-start gap-6 p-7">
+        <h3 className="max-w-[10ch] font-[family-name:var(--display)] text-[34px] leading-[1.1] font-semibold tracking-tight text-current">
+          {title}
+        </h3>
+        <ul className="flex flex-wrap gap-2" aria-label="Service tags">
+          {tags.map((tag) => (
+            <li
+              key={tag}
+              className="rounded-full border border-black/20 px-4 py-1.5 text-sm leading-5 text-current dark:border-white/20"
+            >
+              {tag}
+            </li>
+          ))}
+        </ul>
+        <p className="max-w-[30ch] text-lg leading-snug text-[#747cb8] dark:text-[#aeb8f0]">{description}</p>
+      </div>
+      <div className="absolute inset-x-0 bottom-0 h-[320px]">
+        <Image
+          src={image}
+          alt={imageAlt}
+          fill
+          sizes="(max-width: 380px) 100vw, 380px"
+          className="object-cover object-top"
+        />
+      </div>
+    </article>
+  );
+}

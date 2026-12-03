@@ -1,0 +1,185 @@
+import { randomUUID } from 'node:crypto';
+import { getDb, type Row } from '@/lib/db/mysql';
+import { readJsonStore, writeJsonStore } from '@/lib/db/json-store';
+import { HttpError } from '@/lib/http';
+import { slugify } from '@/lib/utils';
+import { removeUploadIfUnused } from '@/lib/uploads';
+import type { Project, ProjectInput } from '../types';
+
+const notFound = () => new HttpError(404, 'Project not found.');
+const makeSlug = (title: string, id: string) => `${slugify(title)}-${id.slice(0, 8)}`;
+
+function parseTags(value: unknown): string[] {
+  if (Array.isArray(value)) return value.map(String);
+  if (typeof value === 'string') {
+    try {
+      const parsed: unknown = JSON.parse(value);
+      return Array.isArray(parsed) ? parsed.map(String) : [];
+    } catch {
+      return [];
+    }
+  }
+  return [];
+}
+
+const fromRow = (row: Row): Project => ({
+  id: row.id,
+  title: row.title,
+  slug: row.slug,
+  description: row.description,
+  image: row.image || '',
+  tags: parseTags(row.technologies),
+  demo: row.project_url || '',
+  code: row.github_url || '',
+  published: !!row.is_published,
+  createdAt: row.created_at ? new Date(row.created_at).toISOString() : undefined,
+});
+
+const fromInput = (id: string, input: ProjectInput): Project => ({
+  id,
+  title: input.title,
+  slug: makeSlug(input.title, id),
+  description: input.description,
+  image: input.image,
+  tags: input.technologies,
+  demo: input.project_url,
+  code: input.github_url,
+  published: input.published,
+});
+
+export async function listProjects(options: { publishedOnly?: boolean } = {}): Promise<Project[]> {
+  const db = await getDb();
+  let projects: Project[];
+  if (db.kind === 'mysql') {
+    const [columns] = await db.pool.query<Row[]>('SHOW COLUMNS FROM projects');
+    const hasCreatedAt = columns.some((column) => column.Field === 'created_at');
+    const ordering = hasCreatedAt ? 'created_at DESC, id ASC' : 'id ASC';
+    const [rows] = await db.pool.query<Row[]>(
+      `SELECT * FROM projects ${options.publishedOnly ? 'WHERE is_published = 1' : ''} ORDER BY ${ordering}`,
+    );
+    projects = rows.map(fromRow);
+  } else {
+    projects = (await readJsonStore()).projects.map((project) => ({
+      ...project,
+      slug: project.slug || slugify(project.title),
+      tags: Array.isArray(project.tags) ? project.tags : [],
+    }));
+    if (options.publishedOnly) projects = projects.filter((project) => project.published === true);
+  }
+  return projects;
+}
+
+export async function getProjectById(id: string): Promise<Project | null> {
+  return (await listProjects()).find((project) => project.id === id) ?? null;
+}
+
+export async function getPublishedProjectBySlug(slug: string): Promise<Project | null> {
+  const db = await getDb();
+  if (db.kind === 'mysql') {
+    const [rows] = await db.pool.query<Row[]>(
+      'SELECT * FROM projects WHERE slug = ? AND is_published = 1 LIMIT 1',
+      [slug],
+    );
+    return rows.length ? fromRow(rows[0]) : null;
+  }
+  return (await listProjects({ publishedOnly: true })).find((project) => project.slug === slug) ?? null;
+}
+
+export async function createProject(input: ProjectInput): Promise<Project> {
+  const project = { ...fromInput(randomUUID(), input), createdAt: new Date().toISOString() };
+  const db = await getDb();
+  if (db.kind === 'mysql') {
+    await db.pool.query(
+      `INSERT INTO projects (id, title, slug, description, image, technologies, project_url, github_url, is_published)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        project.id,
+        project.title,
+        project.slug,
+        project.description,
+        project.image,
+        JSON.stringify(project.tags),
+        project.demo,
+        project.code,
+        project.published ? 1 : 0,
+      ],
+    );
+    return project;
+  }
+  const store = await readJsonStore();
+  store.projects.push(project);
+  await writeJsonStore(store);
+  return project;
+}
+
+export async function updateProject(id: string, input: ProjectInput): Promise<Project> {
+  const previous = await getProjectById(id);
+  if (!previous) throw notFound();
+  const project = fromInput(id, input);
+  const db = await getDb();
+  if (db.kind === 'mysql') {
+    await db.pool.query(
+      `UPDATE projects SET title = ?, slug = ?, description = ?, image = ?, technologies = ?,
+       project_url = ?, github_url = ?, is_published = ? WHERE id = ?`,
+      [
+        project.title,
+        project.slug,
+        project.description,
+        project.image,
+        JSON.stringify(project.tags),
+        project.demo,
+        project.code,
+        project.published ? 1 : 0,
+        id,
+      ],
+    );
+  } else {
+    const store = await readJsonStore();
+    const index = store.projects.findIndex((item) => item.id === id);
+    if (index < 0) throw notFound();
+    store.projects[index] = { ...store.projects[index], ...project };
+    await writeJsonStore(store);
+  }
+  if (previous.image && previous.image !== project.image) await removeUploadIfUnused(previous.image);
+  return project;
+}
+
+export async function setProjectPublished(id: string, published: boolean): Promise<Project> {
+  const db = await getDb();
+  if (db.kind === 'mysql') {
+    const [result] = await db.pool.query<import('mysql2').ResultSetHeader>(
+      'UPDATE projects SET is_published = ? WHERE id = ?',
+      [published ? 1 : 0, id],
+    );
+    if (!result.affectedRows && !(await getProjectById(id))) throw notFound();
+  } else {
+    const store = await readJsonStore();
+    const project = store.projects.find((item) => item.id === id);
+    if (!project) throw notFound();
+    project.published = published;
+    await writeJsonStore(store);
+  }
+  const updated = await getProjectById(id);
+  if (!updated) throw notFound();
+  return updated;
+}
+
+export async function deleteProject(id: string): Promise<void> {
+  const previous = await getProjectById(id);
+  if (!previous) throw notFound();
+  const db = await getDb();
+  if (db.kind === 'mysql') {
+    const [result] = await db.pool.query<import('mysql2').ResultSetHeader>(
+      'DELETE FROM projects WHERE id = ?',
+      [id],
+    );
+    if (!result.affectedRows) throw notFound();
+  } else {
+    const store = await readJsonStore();
+    const before = store.projects.length;
+    store.projects = store.projects.filter((item) => item.id !== id);
+    if (store.projects.length === before) throw notFound();
+    await writeJsonStore(store);
+  }
+  if (previous.image) await removeUploadIfUnused(previous.image);
+}
