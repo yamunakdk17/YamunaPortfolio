@@ -59,39 +59,39 @@ export default function AdminSettingsForm({ cvUrl }: { cvUrl: string }) {
   };
 
   return (
-    <section className="rcard glass admin-content">
-      <form className="admin-form" onSubmit={upload}>
+    <section className="my-5 rounded-lg border border-border bg-card p-6 text-card-foreground max-sm:p-4">
+      <form className="grid max-w-[680px] gap-4 [&>label]:grid [&>label]:gap-2 [&>label]:text-sm [&_input[type=file]]:w-full [&_input[type=file]]:rounded-md [&_input[type=file]]:border [&_input[type=file]]:border-input [&_input[type=file]]:bg-background [&_input[type=file]]:p-2" onSubmit={upload}>
         <label>
           CV PDF
           <input type="file" accept="application/pdf,.pdf" onChange={(event) => setFile(event.target.files?.[0] ?? null)} />
         </label>
         {file ? (
-          <p>
+          <p className="text-sm text-muted-foreground">
             Selected: <strong>{file.name}</strong>
           </p>
         ) : null}
         {url ? (
-          <div className="admin-project">
-            <div>
+          <div className="flex flex-wrap items-center gap-2.5 border-t border-border py-3">
+            <div className="grid min-w-0 flex-1 gap-1">
               <b>Current CV</b>
-              <small>{url}</small>
+              <small className="break-all text-muted-foreground">{url}</small>
             </div>
-            <a className="btn btn-out mini" href={url} target="_blank" rel="noopener noreferrer">
+            <a className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted" href={url} target="_blank" rel="noopener noreferrer">
               View CV
             </a>
-            <button className="btn btn-out mini danger-action" type="button" onClick={remove} disabled={busy || removing}>
+            <button className="rounded-md border border-border px-3 py-1.5 text-sm text-destructive hover:bg-muted disabled:opacity-50" type="button" onClick={remove} disabled={busy || removing}>
               {removing ? 'Removing...' : 'Remove CV'}
             </button>
           </div>
         ) : (
           <p>No CV uploaded yet.</p>
         )}
-        <button className="btn btn-grad" type="submit" disabled={busy || removing || !file}>
+        <button className="inline-flex min-h-10 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50" type="submit" disabled={busy || removing || !file}>
           {busy ? 'Uploading…' : 'Upload CV'}
         </button>
       </form>
       {notice ? (
-        <p className="admin-notice" role="status">
+        <p className="text-sm text-emerald-700 dark:text-emerald-400" role="status">
           {notice}
         </p>
       ) : null}

@@ -35,8 +35,8 @@ export default function LoginForm() {
 
   return (
     <>
-      <form className="rcard glass admin-form" onSubmit={login}>
-        <h2>Sign in</h2>
+      <form className="my-2 grid w-full max-w-[520px] gap-4 rounded-lg border border-border bg-card p-7 text-card-foreground shadow-sm max-sm:p-5 [&>label]:grid [&>label]:gap-2 [&>label]:text-sm [&_input]:h-10 [&_input]:w-full [&_input]:rounded-md [&_input]:border [&_input]:border-input [&_input]:bg-background [&_input]:px-3 [&_input]:text-foreground [&_input]:outline-none [&_input:focus]:border-ring [&_input]:py-2" onSubmit={login}>
+        <h2 className="text-xl font-semibold">Sign in</h2>
 
         <label>
           Admin email
@@ -70,7 +70,7 @@ export default function LoginForm() {
               aria-label={showPassword ? 'Hide password' : 'Show password'}
               onClick={() => setShowPassword((current) => !current)}
               disabled={busy}
-              className="absolute top-1/2 right-3 -translate-y-1/2">
+              className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground">
               {showPassword ? (
                 <EyeOff className="h-5 w-5" />
               ) : (
@@ -80,13 +80,13 @@ export default function LoginForm() {
           </div>
         </label>
 
-        <button type="submit" className="btn btn-grad" disabled={busy}>
+        <button type="submit" className="inline-flex min-h-10 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50" disabled={busy}>
           {busy ? 'Signing in...' : 'Sign in'}
         </button>
       </form>
 
       {notice ? (
-        <p role="alert" aria-live="polite">
+        <p className="w-full max-w-[520px] text-sm text-destructive" role="alert" aria-live="polite">
           {notice}
         </p>
       ) : null}

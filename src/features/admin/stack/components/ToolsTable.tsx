@@ -8,11 +8,11 @@ interface Props {
 }
 
 export default function ToolsTable({ tools, busyId, onEdit, onDelete }: Props) {
-  if (!tools.length) return <p className="empty-projects">No tools have been added yet.</p>;
+  if (!tools.length) return <p className="my-5 text-muted-foreground">No tools have been added yet.</p>;
 
   return (
-    <div className="admin-table-wrap">
-      <table className="admin-project-table">
+    <div className="w-full overflow-x-auto">
+      <table className="w-full border-collapse text-left [&_th]:border-t [&_th]:border-border [&_th]:p-3 [&_th]:text-sm [&_th]:font-medium [&_th]:text-muted-foreground [&_td]:border-t [&_td]:border-border [&_td]:p-3 [&_td]:align-middle">
         <thead>
           <tr>
             <th>Tool</th>
@@ -33,14 +33,14 @@ export default function ToolsTable({ tools, busyId, onEdit, onDelete }: Props) {
               <td>{tool.side === 'front' ? 'Front' : 'Back'}</td>
               <td>{tool.order}</td>
               <td>
-                <span className="chip">Active</span>
+                <span className="rounded-full bg-muted px-2.5 py-1 text-xs text-muted-foreground">Active</span>
               </td>
               <td>
-                <div className="admin-row-actions">
-                  <button className="btn btn-out mini" type="button" onClick={() => onEdit(tool)} disabled={Boolean(busyId)}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted disabled:opacity-50" type="button" onClick={() => onEdit(tool)} disabled={Boolean(busyId)}>
                     Edit
                   </button>
-                  <button className="btn btn-out mini danger-action" type="button" onClick={() => onDelete(tool)} disabled={busyId === tool.id}>
+                  <button className="rounded-md border border-border px-3 py-1.5 text-sm text-destructive hover:bg-muted disabled:opacity-50" type="button" onClick={() => onDelete(tool)} disabled={busyId === tool.id}>
                     Delete
                   </button>
                 </div>

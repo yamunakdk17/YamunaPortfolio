@@ -35,11 +35,10 @@ export default function ScrollUI() {
 
   return (
     <>
-      {progress ? <div id="progress" ref={bar} aria-hidden="true" /> : null}
+      {progress ? <div ref={bar} aria-hidden="true" className="fixed top-0 left-0 z-[700] h-0.5 w-0 bg-gradient-to-r from-[color:var(--g1)] to-[color:var(--g2)]" /> : null}
       {toTop ? (
         <button
-          id="totop"
-          className={show ? 'show' : ''}
+          className={`fixed right-[calc(18px+env(safe-area-inset-right,0px))] bottom-[calc(18px+env(safe-area-inset-bottom,0px))] z-[60] grid size-12 place-items-center rounded-full border border-[color:var(--line-strong)] bg-[color-mix(in_srgb,var(--bg)_80%,transparent)] text-[color:var(--text)] opacity-0 pointer-events-none translate-y-2 backdrop-blur-[10px] transition-[opacity,transform,border-color] duration-200 hover:border-[color:var(--g2)] [&>svg]:size-[18px] ${show ? 'pointer-events-auto translate-y-0 opacity-100' : ''}`}
           type="button"
           aria-label="Back to top"
           onClick={() =>

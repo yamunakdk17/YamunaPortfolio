@@ -81,21 +81,21 @@ export default function AdminStackForm({ initial }: { initial: StackGroup[] }) {
   return (
     <>
       {error ? (
-        <p className="admin-error" role="alert">
+        <p className="text-sm text-destructive" role="alert">
           {error}
         </p>
       ) : null}
       {notice ? (
-        <p className="admin-notice" role="status">
+        <p className="text-sm text-emerald-700 dark:text-emerald-400" role="status">
           {notice}
         </p>
       ) : null}
 
-      <section className="rcard glass admin-content">
-        <div className="admin-section-head">
+      <section className="my-5 rounded-lg border border-border bg-card p-6 text-card-foreground max-sm:p-4">
+        <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
           <div>
-            <span className="chip">Content</span>
-            <h2>{editing ? 'Edit tool' : 'Add tool'}</h2>
+            <span className="text-sm text-muted-foreground">Content</span>
+            <h2 className="mt-1 text-xl font-semibold">{editing ? 'Edit tool' : 'Add tool'}</h2>
           </div>
         </div>
         <ToolForm
@@ -108,13 +108,13 @@ export default function AdminStackForm({ initial }: { initial: StackGroup[] }) {
         />
       </section>
 
-      <section className="rcard glass admin-content">
-        <div className="admin-section-head">
+      <section className="my-5 rounded-lg border border-border bg-card p-6 text-card-foreground max-sm:p-4">
+        <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
           <div>
-            <span className="chip">Current tools</span>
-            <h2>{tools.length} tools</h2>
+            <span className="text-sm text-muted-foreground">Current tools</span>
+            <h2 className="mt-1 text-xl font-semibold">{tools.length} tools</h2>
           </div>
-          <button className="btn btn-out mini" type="button" onClick={() => router.refresh()} disabled={saving}>
+          <button className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted disabled:opacity-50" type="button" onClick={() => router.refresh()} disabled={saving}>
             Refresh
           </button>
         </div>

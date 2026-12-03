@@ -6,6 +6,8 @@ import { submitContact } from '../api';
 import { contactSchema } from '../schemas';
 
 const EMPTY = { name: '', email: '', subject: '', message: '' };
+const fieldClass =
+  'w-full rounded-[18px] border border-[color:var(--line-strong)] bg-[color-mix(in_srgb,var(--bg)_70%,transparent)] px-[18px] py-3.5 text-[color:var(--text)] transition-colors focus:border-[color:var(--g2)] focus:outline-none';
 
 export default function ContactForm() {
   const [form, setForm] = useState(EMPTY);
@@ -49,31 +51,31 @@ export default function ContactForm() {
   };
 
   return (
-    <form className="form glass" id="form" noValidate onSubmit={submit}>
-      <label className="contact-honeypot" aria-hidden="true">
+    <form className="grid gap-4 rounded-[28px] border border-[color:var(--line)] bg-[color:var(--card)] p-[clamp(1.4rem,3vw,2.2rem)]" id="form" noValidate onSubmit={submit}>
+      <label className="absolute size-px overflow-hidden [clip-path:inset(50%)] whitespace-nowrap" aria-hidden="true">
         Website
         <input name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
       </label>
-      <div className="field">
-        <label htmlFor="f-name">Your name</label>
-        <input id="f-name" autoComplete="name" required value={form.name} onChange={set('name')} />
+      <div className="grid gap-2">
+        <label className="text-sm text-[color:var(--muted)]" htmlFor="f-name">Your name</label>
+        <input className={fieldClass} id="f-name" autoComplete="name" required value={form.name} onChange={set('name')} />
       </div>
-      <div className="field">
-        <label htmlFor="f-email">Your email</label>
-        <input id="f-email" type="email" autoComplete="email" required value={form.email} onChange={set('email')} />
+      <div className="grid gap-2">
+        <label className="text-sm text-[color:var(--muted)]" htmlFor="f-email">Your email</label>
+        <input className={fieldClass} id="f-email" type="email" autoComplete="email" required value={form.email} onChange={set('email')} />
       </div>
-      <div className="field">
-        <label htmlFor="f-subject">Subject</label>
-        <input id="f-subject" value={form.subject} onChange={set('subject')} required />
+      <div className="grid gap-2">
+        <label className="text-sm text-[color:var(--muted)]" htmlFor="f-subject">Subject</label>
+        <input className={fieldClass} id="f-subject" value={form.subject} onChange={set('subject')} required />
       </div>
-      <div className="field">
-        <label htmlFor="f-msg">Message</label>
-        <textarea id="f-msg" value={form.message} onChange={set('message')} required minLength={5} />
+      <div className="grid gap-2">
+        <label className="text-sm text-[color:var(--muted)]" htmlFor="f-msg">Message</label>
+        <textarea className={`${fieldClass} min-h-[140px] resize-y`} id="f-msg" value={form.message} onChange={set('message')} required minLength={5} />
       </div>
-      <button className="btn btn-grad" type="submit" disabled={sending}>
+      <button className="inline-flex justify-self-start items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[color:var(--g1)] to-[color:var(--g2)] px-7 py-3.5 font-[family-name:var(--display)] font-semibold text-[color:var(--on-grad)] transition hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-60 [&>svg]:size-4 [&>svg]:shrink-0" type="submit" disabled={sending}>
         {sending ? 'Sending…' : 'Send message'} <ArrowIcon />
       </button>
-      <p className="note" id="note" aria-live="polite">
+      <p className="m-0 text-[0.86rem] text-[color:var(--muted)]" id="note" aria-live="polite">
         {note}
       </p>
     </form>

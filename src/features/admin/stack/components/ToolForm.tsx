@@ -45,9 +45,9 @@ function ToolFormFields({ tool, categories, defaultOrder, busy, onSubmit, onCanc
   };
 
   return (
-    <form className="admin-form" onSubmit={submit}>
+    <form className="grid max-w-[680px] gap-4 [&>label]:grid [&>label]:gap-2 [&>label]:text-sm [&_input]:w-full [&_input]:rounded-md [&_input]:border [&_input]:border-input [&_input]:bg-background [&_input]:px-3 [&_input]:py-2 [&_select]:w-full [&_select]:rounded-md [&_select]:border [&_select]:border-input [&_select]:bg-background [&_select]:px-3 [&_select]:py-2" onSubmit={submit}>
       {error ? (
-        <p className="admin-error" role="alert">
+        <p className="text-sm text-destructive" role="alert">
           {error}
         </p>
       ) : null}
@@ -92,12 +92,12 @@ function ToolFormFields({ tool, categories, defaultOrder, busy, onSubmit, onCanc
           onChange={(event) => setForm((current) => ({ ...current, order: Number(event.target.value) }))}
         />
       </label>
-      <div className="admin-form-actions">
-        <button className="btn btn-grad" type="submit" disabled={busy}>
+      <div className="flex flex-wrap items-center gap-2">
+        <button className="inline-flex min-h-10 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50" type="submit" disabled={busy}>
           {busy ? 'Saving...' : tool ? 'Save changes' : 'Add tool'}
         </button>
         {tool ? (
-          <button className="btn btn-out" type="button" onClick={onCancel} disabled={busy}>
+          <button className="inline-flex min-h-10 items-center justify-center rounded-md border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-muted disabled:opacity-50" type="button" onClick={onCancel} disabled={busy}>
             Cancel
           </button>
         ) : null}

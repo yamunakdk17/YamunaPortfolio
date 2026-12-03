@@ -157,19 +157,19 @@ export default function AdminCollectionEditor({ type, title, description, items:
 
   return (
     <>
-      <section className="rcard glass admin-content">
-        {requestError ? <p className="admin-error" role="alert">{requestError}</p> : null}
-        <div className="admin-section-head">
+      <section className="my-5 rounded-lg border border-border bg-card p-6 text-card-foreground max-sm:p-4">
+        {requestError ? <p className="text-sm text-destructive" role="alert">{requestError}</p> : null}
+        <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
           <div>
-            <span className="chip">Content</span>
-            <h2>{title}</h2>
-            <p>{description}</p>
+            <span className="text-sm text-muted-foreground">Content</span>
+            <h2 className="mt-1 text-xl font-semibold">{title}</h2>
+            <p className="text-sm text-muted-foreground">{description}</p>
           </div>
           <strong>{items.length}</strong>
         </div>
 
-        <form id={`admin-editor-${type}`} className="admin-form" onSubmit={save}>
-          <h3>{editingId ? `Edit ${title}` : `Add ${title}`}</h3>
+        <form id={`admin-editor-${type}`} className="my-6 grid max-w-[680px] gap-4 [&>label:not(.flex)]:grid [&>label:not(.flex)]:gap-2 [&>label:not(.flex)]:text-sm [&_input:not([type=checkbox]):not([type=file])]:w-full [&_input:not([type=checkbox]):not([type=file])]:rounded-md [&_input:not([type=checkbox]):not([type=file])]:border [&_input:not([type=checkbox]):not([type=file])]:border-input [&_input:not([type=checkbox]):not([type=file])]:bg-background [&_input:not([type=checkbox]):not([type=file])]:px-3 [&_input:not([type=checkbox]):not([type=file])]:py-2 [&_textarea]:min-h-28 [&_textarea]:w-full [&_textarea]:resize-y [&_textarea]:rounded-md [&_textarea]:border [&_textarea]:border-input [&_textarea]:bg-background [&_textarea]:p-3 [&_select]:w-full [&_select]:rounded-md [&_select]:border [&_select]:border-input [&_select]:bg-background [&_select]:px-3 [&_select]:py-2" onSubmit={save}>
+          <h3 className="text-lg font-semibold">{editingId ? `Edit ${title}` : `Add ${title}`}</h3>
 
           {config.fields.map((field) => (
             <label key={field.key}>
@@ -194,7 +194,7 @@ export default function AdminCollectionEditor({ type, title, description, items:
 
           {config.imageLabel ? (
             <div className="grid gap-2">
-              <label htmlFor={`image-${type}`}>
+              <label className="grid gap-2 text-sm" htmlFor={`image-${type}`}>
                 {config.imageLabel}
                 <input
                   id={`image-${type}`}
@@ -204,15 +204,15 @@ export default function AdminCollectionEditor({ type, title, description, items:
                   disabled={uploading}
                 />
               </label>
-              {uploading ? <small>Uploading image...</small> : null}
+              {uploading ? <small className="text-muted-foreground">Uploading image...</small> : null}
               {form.image ? (
                 <>
-                  <span className="admin-collection-image-preview">
+                  <span className="block h-[150px] w-full max-w-[260px] overflow-hidden rounded-xl border border-border bg-muted">
                     {/* eslint-disable-next-line @next/next/no-img-element -- runtime-uploaded sources */}
-                    <img src={String(form.image)} alt="Uploaded image preview" />
+                    <img className="size-full object-cover" src={String(form.image)} alt="Uploaded image preview" />
                   </span>
                   <button
-                    className="btn btn-out mini danger-action"
+                    className="rounded-md border border-border px-3 py-1.5 text-sm text-destructive hover:bg-muted"
                     type="button"
                     onClick={() => setForm((value) => ({ ...value, image: '' }))}
                     disabled={uploading || busy}>
@@ -223,7 +223,7 @@ export default function AdminCollectionEditor({ type, title, description, items:
             </div>
           ) : null}
 
-          <label className="tgl">
+          <label className="flex items-center gap-2 text-sm">
             <input
               type="checkbox"
               checked={form.published}
@@ -233,46 +233,46 @@ export default function AdminCollectionEditor({ type, title, description, items:
           </label>
 
           {error ? (
-            <p className="admin-error" role="alert">
+            <p className="text-sm text-destructive" role="alert">
               {error}
             </p>
           ) : null}
 
-          <div className="secrow">
-            <button className="btn btn-grad" type="submit" disabled={busy || uploading}>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <button className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0" type="submit" disabled={busy || uploading}>
               {busy ? 'Saving…' : editingId ? 'Save changes' : `Add ${title}`} <ArrowIcon />
             </button>
             {editingId ? (
-              <button className="btn btn-out" type="button" onClick={resetForm} disabled={busy}>
+              <button className="inline-flex min-h-10 items-center justify-center rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground hover:bg-muted disabled:opacity-50" type="button" onClick={resetForm} disabled={busy}>
                 Cancel
               </button>
             ) : null}
           </div>
         </form>
 
-        <div className="admin-collection-list">
-          {items.length ? <label className="admin-collection-search">Search {title.toLowerCase()}<input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={`Search ${title.toLowerCase()}...`} /></label> : null}
+        <div className="mt-5 grid gap-3">
+          {items.length ? <label className="mb-3 grid max-w-[420px] gap-1.5 text-sm font-semibold">Search {title.toLowerCase()}<input className="min-h-10 rounded-md border border-input bg-background px-3 py-2 font-normal" value={search} onChange={(event) => setSearch(event.target.value)} placeholder={`Search ${title.toLowerCase()}...`} /></label> : null}
           {visibleItems.length ? (
             visibleItems.map((item) => (
-              <article className="admin-collection-item" key={item.id}>
-                <div className="admin-collection-item-content">
-                  <div className="admin-collection-item-title">
+              <article className="flex items-start justify-between gap-4 border-t border-border py-4 max-sm:flex-col" key={item.id}>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <strong>{String(item.title)}</strong>
-                    <span className={item.published ? 'admin-status published' : 'admin-status draft'}>
+                    <span className={`inline-flex rounded-full border border-border bg-muted px-2 py-0.5 text-xs ${item.published ? 'text-foreground' : 'text-muted-foreground'}`}>
                       {item.published ? 'Published' : 'Draft'}
                     </span>
                   </div>
-                  {item.description || item.note ? <p>{String(item.description || item.note)}</p> : null}
+                  {item.description || item.note ? <p className="[overflow-wrap:anywhere] text-muted-foreground">{String(item.description || item.note)}</p> : null}
                   {type === 'achievements' && item.image ? (
                     // eslint-disable-next-line @next/next/no-img-element -- runtime-uploaded sources
-                    <img className="admin-collection-list-image" src={String(item.image)} alt="" />
+                    <img className="mt-3 block h-[120px] max-w-[220px] rounded-lg object-cover" src={String(item.image)} alt="" />
                   ) : null}
                 </div>
-                <div className="secrow">
-                  <button className="btn btn-out mini" type="button" disabled={busy} onClick={() => edit(item)}>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <button className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted disabled:opacity-50" type="button" disabled={busy} onClick={() => edit(item)}>
                     Edit
                   </button>
-                  <button className="btn btn-out mini" type="button" disabled={busy} onClick={() => remove(item)}>
+                  <button className="rounded-md border border-border px-3 py-1.5 text-sm text-destructive hover:bg-muted disabled:opacity-50" type="button" disabled={busy} onClick={() => remove(item)}>
                     Delete
                   </button>
                 </div>
@@ -284,7 +284,7 @@ export default function AdminCollectionEditor({ type, title, description, items:
         </div>
       </section>
       {notice ? (
-        <p className="admin-notice" role="status">
+        <p className="text-sm text-emerald-700 dark:text-emerald-400" role="status">
           {notice}
         </p>
       ) : null}

@@ -11,14 +11,14 @@ export default function Footer({ profile }: { profile: HeroProfile }) {
   ].filter(([, href]) => href);
 
   return (
-    <footer className="foot" id="foot">
-      <p className="foot-name" aria-hidden="true">
+    <footer className="mx-auto mt-[clamp(3rem,6vw,5rem)] max-w-[1240px] px-[clamp(16px,3vw,32px)] pb-10 text-[0.92rem] text-[color:var(--muted)]" id="foot">
+      <p className="mb-[26px] overflow-hidden text-center font-[family-name:var(--display)] text-[clamp(2.6rem,10.5vw,8.5rem)] leading-[1.05] font-extrabold tracking-[-0.04em] whitespace-nowrap bg-gradient-to-b from-[color-mix(in_srgb,var(--g2)_60%,transparent)] to-transparent bg-clip-text text-transparent select-none" aria-hidden="true">
         {profile.name || SITE.name}
       </p>
-      <div className="in">
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-3 border-t border-[color:var(--line)] pt-[26px]">
         <FooterCopyright name={profile.name || SITE.name} />
         {socials.length ? (
-          <div className="socials">
+          <div className="flex gap-[22px] [&>a]:no-underline [&>a:hover]:text-[color:var(--g2)]">
             {socials.map(([label, href]) => (
               <a key={label} href={safeUrl(href)} target="_blank" rel="noopener">
                 {label}

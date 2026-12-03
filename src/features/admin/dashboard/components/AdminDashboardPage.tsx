@@ -29,30 +29,30 @@ export default async function AdminDashboardPage() {
 
   return <>
     <AdminPageHeader title="Portfolio dashboard" description="A live overview of your portfolio content and recent activity." />
-    <section className="admin-metrics" aria-label="Portfolio statistics">
-      {metrics.map(([label, value, detail]) => <article className="rcard glass" key={label}>
-        <span>{label}</span><strong>{value}</strong><small>{detail}</small>
+    <section className="my-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3" aria-label="Portfolio statistics">
+      {metrics.map(([label, value, detail]) => <article className="grid content-start gap-2 rounded-lg border border-border bg-card p-5 text-card-foreground" key={label}>
+        <span className="text-sm text-muted-foreground">{label}</span><strong className="text-3xl leading-none">{value}</strong><small className="text-muted-foreground">{detail}</small>
       </article>)}
     </section>
-    <section className="rcard glass admin-content">
-      <div className="admin-section-head"><div><span className="chip">Quick actions</span><h2>Manage portfolio</h2></div></div>
-      <div className="admin-row-actions">
-        <Link className="btn btn-grad" href="/admin/projects">Manage projects <ArrowIcon /></Link>
-        <Link className="btn btn-out" href="/admin/profile">Edit profile</Link>
-        <Link className="btn btn-out" href="/admin/about">Edit about</Link>
-        <Link className="btn btn-out" href="/admin/messages">View messages</Link>
+    <section className="my-5 rounded-lg border border-border bg-card p-6 text-card-foreground">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-4"><div><span className="text-sm text-muted-foreground">Quick actions</span><h2 className="mt-1 text-xl font-semibold">Manage portfolio</h2></div></div>
+      <div className="flex flex-wrap items-center gap-2">
+        <Link className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 [&>svg]:size-4 [&>svg]:shrink-0" href="/admin/projects">Manage projects <ArrowIcon /></Link>
+        <Link className="inline-flex min-h-10 items-center justify-center rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground hover:bg-muted" href="/admin/profile">Edit profile</Link>
+        <Link className="inline-flex min-h-10 items-center justify-center rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground hover:bg-muted" href="/admin/about">Edit about</Link>
+        <Link className="inline-flex min-h-10 items-center justify-center rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground hover:bg-muted" href="/admin/messages">View messages</Link>
       </div>
     </section>
-    <section className="rcard glass admin-content">
-      <div className="admin-section-head"><div><span className="chip">Projects</span><h2>Recent projects</h2></div><Link className="btn btn-out mini" href="/admin/projects">View all</Link></div>
-      {recentProjects.length ? recentProjects.map((project) => <article className="admin-message" key={project.id}>
+    <section className="my-5 rounded-lg border border-border bg-card p-6 text-card-foreground">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-4"><div><span className="text-sm text-muted-foreground">Projects</span><h2 className="mt-1 text-xl font-semibold">Recent projects</h2></div><Link className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted" href="/admin/projects">View all</Link></div>
+      {recentProjects.length ? recentProjects.map((project) => <article className="border-t border-border py-4 [&>p]:my-1 [&>p]:text-muted-foreground [&>small]:text-xs [&>small]:text-muted-foreground" key={project.id}>
         <b>{project.title}</b><p>{project.tags.join(', ') || 'No technologies listed'}</p>
         <small>{project.published ? 'Published' : 'Draft'} · {project.createdAt ? formatPortfolioDate(project.createdAt) : ''}</small>
       </article>) : <p>No projects yet.</p>}
     </section>
-    <section className="rcard glass admin-content">
-      <div className="admin-section-head"><div><span className="chip">Inbox</span><h2>Latest messages</h2></div><Link className="btn btn-out mini" href="/admin/messages">Open inbox</Link></div>
-      {recentMessages.length ? recentMessages.map((message) => <article className="admin-message" key={message.id}>
+    <section className="my-5 rounded-lg border border-border bg-card p-6 text-card-foreground">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-4"><div><span className="text-sm text-muted-foreground">Inbox</span><h2 className="mt-1 text-xl font-semibold">Latest messages</h2></div><Link className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted" href="/admin/messages">Open inbox</Link></div>
+      {recentMessages.length ? recentMessages.map((message) => <article className="border-t border-border py-4 [&>p]:my-1 [&>p]:text-muted-foreground [&>small]:text-xs [&>small]:text-muted-foreground" key={message.id}>
         <b>{message.subject || 'Portfolio message'}</b><p>{message.name} · {message.email}</p>
         <small>{formatPortfolioDate(message.createdAt, true)} · {message.is_read ? 'Read' : 'Unread'}</small>
       </article>) : <p>No recent messages.</p>}

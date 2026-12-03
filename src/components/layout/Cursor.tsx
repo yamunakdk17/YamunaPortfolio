@@ -27,17 +27,15 @@ export default function Cursor() {
     };
     const over = (event: PointerEvent) => {
       const target = event.target as Element | null;
-      element.classList.toggle(
-        'big',
-        Boolean(target?.closest?.('a, button, .kit-item, .pcard, input, textarea, select, summary')),
-      );
+      element.dataset.hover = String(Boolean(target?.closest?.('a, button, [data-cursor-hover], input, textarea, select, summary')));
     };
     window.addEventListener('pointermove', move);
     document.addEventListener('pointerover', over);
     const loop = () => {
       x += (tx - x) * 0.22;
       y += (ty - y) * 0.22;
-      element.style.transform = `translate(${x}px,${y}px)`;
+      element.style.left = `${x}px`;
+      element.style.top = `${y}px`;
       raf = requestAnimationFrame(loop);
     };
     loop();
@@ -49,5 +47,5 @@ export default function Cursor() {
     };
   }, [cursor]);
 
-  return <div id="cursor" ref={ref} aria-hidden="true" />;
+  return <div ref={ref} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[950] hidden size-[30px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[1.5px] border-white mix-blend-difference transition-[width,height] duration-200 after:size-1.5 after:rounded-full after:bg-white after:content-[''] data-[hover=true]:size-[52px] [html.has-cursor_&]:grid" />;
 }

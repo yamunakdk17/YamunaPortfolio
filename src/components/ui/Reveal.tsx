@@ -44,7 +44,12 @@ const Reveal = forwardRef<HTMLElement, RevealProps>(function Reveal(
 
   return createElement(
     as,
-    { ref: setRefs, className: ['reveal', seen ? 'in' : '', className].filter(Boolean).join(' '), ...rest },
+    {
+      ref: setRefs,
+      className: ['transition-[opacity,transform] duration-[800ms]', className].filter(Boolean).join(' '),
+      'data-revealed': seen,
+      ...rest,
+    },
     children,
   );
 });

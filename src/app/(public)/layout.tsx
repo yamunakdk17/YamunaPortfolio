@@ -18,7 +18,7 @@ export default async function PublicLayout({ children }: { children: ReactNode }
   const profile = await readHeroProfile();
   return (
     <SiteSettingsProvider>
-      <a className="skip" href="#main">
+      <a className="absolute -left-[999px] top-2 z-[900] rounded-full bg-[color:var(--g2)] px-3.5 py-2 text-[color:var(--on-grad)] focus:left-2" href="#main">
         Skip to content
       </a>
       <Background />
@@ -26,7 +26,7 @@ export default async function PublicLayout({ children }: { children: ReactNode }
       <Intro />
       <ScrollUI />
       <Spotlight />
-      <div className="shell">
+      <div className="relative z-[1] mx-auto max-w-[1240px] px-[clamp(16px,3vw,32px)] pt-3.5">
         <Nav sections={SECTIONS} />
         <main id="main">{children}</main>
         <Footer profile={profile} />

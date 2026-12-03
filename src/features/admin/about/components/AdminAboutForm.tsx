@@ -38,8 +38,8 @@ export default function AdminAboutForm({ initial }: { initial: About }) {
   const setHighlights = (highlights: string[]) => setAbout((previous) => ({ ...previous, highlights }));
 
   return (
-    <section className="rcard glass admin-content">
-      <form className="admin-form" onSubmit={save}>
+    <section className="my-5 rounded-lg border border-border bg-card p-6 text-card-foreground max-sm:p-4">
+      <form className="grid gap-4 [&>label]:grid [&>label]:gap-2 [&>label]:text-sm [&_input]:w-full [&_input]:rounded-md [&_input]:border [&_input]:border-input [&_input]:bg-background [&_input]:px-3 [&_input]:py-2 [&_textarea]:w-full [&_textarea]:resize-y [&_textarea]:rounded-md [&_textarea]:border [&_textarea]:border-input [&_textarea]:bg-background [&_textarea]:p-3" onSubmit={save}>
         <label>
           Title
           <input value={about.title} onChange={(event) => setAbout((p) => ({ ...p, title: event.target.value }))} required />
@@ -56,36 +56,36 @@ export default function AdminAboutForm({ initial }: { initial: About }) {
             onChange={(event) => setAbout((p) => ({ ...p, additionalDescription: event.target.value }))}
           />
         </label>
-        <div className="admin-form-group">
-          <div className="admin-section-head">
+        <div className="grid gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h3>Highlights</h3>
+              <h3 className="font-semibold">Highlights</h3>
             </div>
-            <button type="button" className="btn btn-out mini" onClick={() => setHighlights([...about.highlights, ''])}>
+            <button type="button" className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted" onClick={() => setHighlights([...about.highlights, ''])}>
               + Add highlight
             </button>
           </div>
           {about.highlights.map((highlight, index) => (
-            <div className="admin-inline-field" key={index}>
+            <div className="mt-2 flex items-center gap-2 max-sm:flex-col max-sm:items-stretch" key={index}>
               <input
                 value={highlight}
                 onChange={(event) => setHighlights(about.highlights.map((item, i) => (i === index ? event.target.value : item)))}
               />
               <button
                 type="button"
-                className="btn btn-out mini"
+                className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
                 onClick={() => setHighlights(about.highlights.filter((_, i) => i !== index))}>
                 Remove
               </button>
             </div>
           ))}
         </div>
-        <button className="btn btn-grad" type="submit" disabled={busy}>
+        <button className="inline-flex min-h-10 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50" type="submit" disabled={busy}>
           {busy ? 'Saving…' : 'Save About'}
         </button>
       </form>
       {notice ? (
-        <p className="admin-notice" role="status">
+        <p className="text-sm text-emerald-700 dark:text-emerald-400" role="status">
           {notice}
         </p>
       ) : null}

@@ -56,34 +56,35 @@ export default function Nav({ sections }: { sections: SectionConfig[] }) {
   }, [active, idKey]);
 
   return (
-    <div className="pillnav-wrap">
-      <nav className="pillnav glass" id="pillnav" aria-label="Main">
-        <div className="plinks" id="plinks" ref={boxRef}>
-          <span className="pind" id="pind" style={indicator} />
+    <div className="sticky top-3.5 z-50 mx-auto max-w-[1000px] max-[1000px]:top-2">
+      <nav className="relative isolate flex items-center gap-2 rounded-full border border-[color:var(--line)] bg-[color:var(--card)] p-2" id="pillnav" aria-label="Main">
+        <div className="relative flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" id="plinks" ref={boxRef}>
+          <span className="pointer-events-none absolute z-0 rounded-full border border-[color:var(--line-strong)] bg-[color-mix(in_srgb,var(--text)_6%,transparent)] opacity-0 transition-[left,width,opacity] duration-300" id="pind" style={indicator} />
           {links.map((link) => (
             <Link
               key={link.id}
               href={basePath ? `${basePath}${link.id}` : `#${link.id}`}
               data-nav-id={link.id}
-              aria-current={active === link.id ? 'true' : 'false'}>
+              aria-current={active === link.id ? 'true' : 'false'}
+              className="relative z-[1] flex-none rounded-full border border-transparent px-3 py-2.5 font-[family-name:var(--display)] text-sm font-medium text-[color:var(--muted)] no-underline transition-colors hover:text-[color:var(--text)] aria-[current=true]:text-[color:var(--text)] sm:px-5">
               {link.label}
             </Link>
           ))}
         </div>
         {settings.features.themeToggle ? (
           <button
-            className="icon-btn"
+            className="grid size-11 flex-none place-items-center rounded-full border border-transparent bg-transparent text-[color:var(--muted)] transition-colors hover:border-[color:var(--line-strong)] hover:text-[color:var(--text)] [&>svg]:size-[19px]"
             id="theme"
             type="button"
             aria-label="Switch between dark and light theme"
             onClick={toggleTheme}>
-            <MoonIcon />
-            <SunIcon />
+            <MoonIcon className="hidden dark:block" />
+            <SunIcon className="block dark:hidden" />
           </button>
         ) : null}
         {hasContact ? (
-          <Link className="btn btn-grad" href={basePath ? `${basePath}contact` : '#contact'}>
-            Let&apos;s Talk <ChatIcon />
+          <Link className="hidden flex-none items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[color:var(--g1)] to-[color:var(--g2)] px-[22px] py-3 font-[family-name:var(--display)] text-sm font-semibold text-[color:var(--on-grad)] no-underline transition-transform hover:-translate-y-px min-[861px]:inline-flex" href={basePath ? `${basePath}contact` : '#contact'}>
+            Let&apos;s Talk <ChatIcon className="size-4" />
           </Link>
         ) : null}
       </nav>

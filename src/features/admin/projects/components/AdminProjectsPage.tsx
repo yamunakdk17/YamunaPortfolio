@@ -656,12 +656,6 @@ export default function AdminProjectsPage() {
     setFormOpen(true);
   };
 
-  // OPEN EDIT
-  const handleEdit = (project: Project) => {
-    setSelectedProject(project);
-    setFormOpen(true);
-  };
-
   // OPEN DELETE
   const handleDeleteOpen = (project: Project) => {
     setProjectToDelete(project);
@@ -725,12 +719,30 @@ export default function AdminProjectsPage() {
 
   return (
     <>
-      <AdminPageHeader
-        title="Project management"
-        description="Manage project details and what appears on your public portfolio."
-      />
-
       <div className="space-y-6">
+        <section className="relative isolate overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card via-card to-primary/10 p-5 shadow-sm sm:p-7">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-16 -top-24 -z-10 size-64 rounded-full bg-primary/10 blur-3xl"
+          />
+          <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-primary uppercase">
+                <FolderKanban className="size-4" />
+                Portfolio content
+              </p>
+              <AdminPageHeader
+                title="Project management"
+                description="Manage project details and what appears on your public portfolio."
+              />
+            </div>
+            <Button className="w-full gap-2 sm:w-auto" onClick={handleAdd}>
+              <Plus className="size-4" />
+              Add project
+            </Button>
+          </div>
+        </section>
+
         {/* LOADING */}
         {loading ? (
           <ProjectLoading />
@@ -765,42 +777,40 @@ export default function AdminProjectsPage() {
         ) : (
           <>
             {/* SUMMARY CARDS */}
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <Card>
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <Card className="relative border-border/80 bg-card shadow-sm">
                 <CardContent className="flex items-center justify-between p-5">
                   <div>
-                    <p className="text-sm text-muted-foreground">Total projects</p>
-
-                    <h2 className="mt-2 text-3xl font-semibold">{projects.length}</h2>
+                    <p className="text-sm font-medium text-muted-foreground">Total projects</p>
+                    <h2 className="mt-2 text-3xl font-semibold tracking-tight">{projects.length}</h2>
                   </div>
-
-                  <div className="rounded-lg bg-primary/10 p-3">
+                  <div className="grid size-11 place-items-center rounded-xl border border-primary/15 bg-primary/10">
                     <FolderKanban className="size-6 text-primary" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="relative border-border/80 bg-card shadow-sm">
                 <CardContent className="flex items-center justify-between p-5">
                   <div>
-                    <p className="text-sm text-muted-foreground">Published</p>
-
-                    <h2 className="mt-2 text-3xl font-semibold">{publishedCount}</h2>
+                    <p className="text-sm font-medium text-muted-foreground">Published</p>
+                    <h2 className="mt-2 text-3xl font-semibold tracking-tight">{publishedCount}</h2>
                   </div>
-
-                  <Badge className="h-fit">Live</Badge>
+                  <Badge className="h-fit gap-1.5 rounded-full px-3">
+                    <Eye className="size-3.5" />
+                    Live
+                  </Badge>
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="relative border-border/80 bg-card shadow-sm sm:col-span-2 xl:col-span-1">
                 <CardContent className="flex items-center justify-between p-5">
                   <div>
-                    <p className="text-sm text-muted-foreground">Draft projects</p>
-
-                    <h2 className="mt-2 text-3xl font-semibold">{draftCount}</h2>
+                    <p className="text-sm font-medium text-muted-foreground">Draft projects</p>
+                    <h2 className="mt-2 text-3xl font-semibold tracking-tight">{draftCount}</h2>
                   </div>
-
-                  <Badge variant="secondary" className="h-fit">
+                  <Badge variant="secondary" className="h-fit gap-1.5 rounded-full px-3">
+                    <EyeOff className="size-3.5" />
                     Draft
                   </Badge>
                 </CardContent>
@@ -817,11 +827,9 @@ export default function AdminProjectsPage() {
                     Create, edit and manage your portfolio projects.
                   </CardDescription>
                 </div>
-
-                <Button onClick={handleAdd}>
-                  <Plus className="mr-2 size-4" />
-                  Add project
-                </Button>
+                <Badge variant="outline" className="rounded-full px-3 py-1">
+                  {projects.length} {projects.length === 1 ? 'project' : 'projects'}
+                </Badge>
               </CardHeader>
 
               <Separator />
@@ -856,8 +864,93 @@ export default function AdminProjectsPage() {
                   </Select>
                 </div>
 
-                {/* TABLE */}
-                <div className="overflow-x-auto rounded-lg border">
+                {/* MOBILE PROJECT CARDS */}
+                {visibleProjects.length > 0 && (
+                  <div className="grid gap-3 lg:hidden">
+                    {visibleProjects.map((project) => (
+                      <article
+                        key={project.id}
+                        className="rounded-xl border border-border bg-background/70 p-4 shadow-sm">
+                        <div className="flex min-w-0 items-start gap-3">
+                          <div className="grid size-14 flex-none place-items-center overflow-hidden rounded-lg border border-border bg-muted">
+                            {project.image ? (
+                              <img
+                                src={project.image}
+                                alt=""
+                                className="size-full object-cover"
+                              />
+                            ) : (
+                              <FolderKanban className="size-5 text-muted-foreground" />
+                            )}
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <h3 className="min-w-0 break-words font-semibold leading-snug">
+                                {project.title || 'Untitled project'}
+                              </h3>
+                              <Badge
+                                variant={project.published ? 'default' : 'secondary'}
+                                className="rounded-full">
+                                {project.published ? 'Published' : 'Draft'}
+                              </Badge>
+                            </div>
+                            <p className="mt-1 text-xs text-muted-foreground">
+                              {project.createdAt ? formatPortfolioDate(project.createdAt) : 'Date unavailable'}
+                            </p>
+                          </div>
+                        </div>
+
+                        <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">
+                          {project.tags.join(', ') || 'No technologies listed'}
+                        </p>
+
+                        <div className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-3">
+                          <span className="font-mono text-xs text-muted-foreground">
+                            {project.id.slice(0, 8)}
+                          </span>
+                          <div className="flex items-center gap-1">
+                            <Link
+                              className={buttonVariants({ variant: 'ghost', size: 'icon' })}
+                              title="Edit project"
+                              aria-label={`Edit ${project.title}`}
+                              aria-disabled={Boolean(busyId)}
+                              href={`/admin/projects/${project.id}`}>
+                              <Pencil className="size-4" />
+                            </Link>
+                            <Button
+                              size="icon"
+                              variant="ghost"
+                              title={project.published ? 'Unpublish' : 'Publish'}
+                              aria-label={project.published ? `Unpublish ${project.title}` : `Publish ${project.title}`}
+                              disabled={Boolean(busyId)}
+                              onClick={() => void handleTogglePublish(project)}>
+                              {busyId === project.id ? (
+                                <RefreshCw className="size-4 animate-spin" />
+                              ) : project.published ? (
+                                <EyeOff className="size-4" />
+                              ) : (
+                                <Eye className="size-4" />
+                              )}
+                            </Button>
+                            <Button
+                              size="icon"
+                              variant="ghost"
+                              title="Delete project"
+                              aria-label={`Delete ${project.title}`}
+                              disabled={Boolean(busyId)}
+                              onClick={() => handleDeleteOpen(project)}
+                              className="text-destructive hover:text-destructive">
+                              <Trash2 className="size-4" />
+                            </Button>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
+
+                {/* DESKTOP PROJECT TABLE */}
+                <div className={`overflow-x-auto rounded-xl border border-border ${visibleProjects.length > 0 ? 'hidden lg:block' : ''}`}>
                   <Table>
                     <TableHeader>
                       <TableRow>

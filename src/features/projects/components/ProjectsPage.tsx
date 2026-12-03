@@ -30,7 +30,7 @@ export default async function ProjectsPage() {
   const projects = await listProjects({ publishedOnly: true });
 
   return (
-    <section className="section public-projects">
+    <section className="min-h-[60vh] pt-[clamp(3.5rem,7vw,6rem)]">
       <SectionHead
         heading="h1"
         sec={{
@@ -41,13 +41,13 @@ export default async function ProjectsPage() {
       />
 
       {projects.length > 0 ? (
-        <div className="pgrid">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {projects.map((project, index) => (
             <ProjectCard
               key={project.id}
               project={project}
               index={index}
-              className="public-project-card"
+              className="min-h-[340px] aspect-auto"
             />
           ))}
         </div>

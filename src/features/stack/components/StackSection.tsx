@@ -8,8 +8,8 @@ import type { CSSProperties } from 'react';
 function ToolItem({ name, hidden }: { name: string; hidden?: boolean }) {
   const [badge, color] = TOOL_BADGES[name] ?? [String(name).slice(0, 2), '#a99cba'];
   return (
-    <li className="kit-item" aria-hidden={hidden ? 'true' : undefined}>
-      <span className="tool-chip" style={{ '--c': color } as CSSProperties}>
+    <li data-cursor-hover className="mb-3 flex h-14 items-center gap-3.5 rounded-2xl border border-[color:var(--line)] bg-[color-mix(in_srgb,var(--card)_88%,transparent)] px-[18px] font-[family-name:var(--display)] font-semibold transition-colors hover:border-[color-mix(in_srgb,var(--g1)_60%,transparent)]" aria-hidden={hidden ? 'true' : undefined}>
+      <span className="grid size-[30px] flex-none place-items-center rounded-[9px] border border-[color-mix(in_srgb,var(--c)_30%,transparent)] bg-[color-mix(in_srgb,var(--c)_14%,transparent)] font-[family-name:var(--display)] text-[0.7rem] font-bold text-[color-mix(in_srgb,var(--c)_80%,var(--text))]" style={{ '--c': color } as CSSProperties}>
         {badge}
       </span>
       <span>{name}</span>
@@ -19,11 +19,11 @@ function ToolItem({ name, hidden }: { name: string; hidden?: boolean }) {
 
 /** A list repeated until it is tall enough, then doubled so the scroll loop is seamless. */
 function Track({ names }: { names: string[] }) {
-  if (!names.length) return <ul className="kit-track" />;
+  if (!names.length) return <ul className="m-0 list-none p-0" />;
   const repeats = Math.max(1, Math.ceil(8 / names.length));
   const block = Array.from({ length: repeats }, () => names).flat();
   return (
-    <ul className="kit-track">
+    <ul className="m-0 list-none p-0">
       {block.map((name, index) => (
         <ToolItem key={`a${index}`} name={name} />
       ))}
@@ -42,31 +42,31 @@ export default function StackSection({ stack }: { stack: StackGroup[] }) {
   const right = tools.slice(split).map((tool) => tool.name);
 
   return (
-    <section className="section" id={sec.id}>
+    <section className="pt-[clamp(3.5rem,7vw,6rem)]" id={sec.id}>
       <SectionHead sec={sec} />
       {!tools.length ? (
-        <Reveal className="stack">
+        <Reveal className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-[18px]">
           <p>No tools have been added yet.</p>
         </Reveal>
       ) : (
         <>
-          <Reveal className="kit-labels">
+          <Reveal className="grid grid-cols-[1fr_76px_1fr] text-[color:var(--g2)] max-[760px]:grid-cols-1 max-[760px]:[&>span:last-child]:hidden">
             <span>{STACK_LABELS[0]}</span>
             <span />
             <span>{STACK_LABELS[1]}</span>
           </Reveal>
-          <Reveal className="kit">
-            <div className="kit-win kit-left">
+          <Reveal className="mt-3 grid grid-cols-[1fr_76px_1fr] max-[760px]:grid-cols-2 max-[760px]:gap-5 max-[560px]:grid-cols-1">
+            <div className="relative h-[480px] overflow-hidden max-[760px]:h-[360px] max-[560px]:h-[300px] [&>ul]:mt-[34px] max-[760px]:[&>ul]:mt-0">
               <Track names={left} />
             </div>
-            <div className="spine" aria-hidden="true">
-              <span className="ticks t1" />
-              <span className="ticks t2" />
-              <i className="orn top" />
-              <i className="orn mid" />
-              <i className="orn bot" />
+            <div className="relative h-[480px] w-[76px] justify-self-center before:absolute before:top-0 before:bottom-0 before:left-1/2 before:w-px before:bg-[color-mix(in_srgb,var(--g1)_55%,transparent)] max-[760px]:hidden" aria-hidden="true">
+              <span className="absolute top-[62px] left-1/2 h-[66px] w-10 -translate-x-1/2 bg-[repeating-linear-gradient(to_bottom,color-mix(in_srgb,var(--g1)_50%,transparent)_0_1px,transparent_1px_22px)] [-webkit-mask-image:linear-gradient(to_right,transparent,#000_30%,#000_70%,transparent)] [mask-image:linear-gradient(to_right,transparent,#000_30%,#000_70%,transparent)]" />
+              <span className="absolute top-[300px] left-1/2 h-[66px] w-10 -translate-x-1/2 bg-[repeating-linear-gradient(to_bottom,color-mix(in_srgb,var(--g1)_50%,transparent)_0_1px,transparent_1px_22px)] [-webkit-mask-image:linear-gradient(to_right,transparent,#000_30%,#000_70%,transparent)] [mask-image:linear-gradient(to_right,transparent,#000_30%,#000_70%,transparent)]" />
+              <i className="absolute top-[22px] right-0 left-0 h-3.5 before:absolute before:inset-0 before:bg-[linear-gradient(var(--g1),var(--g1))_center/100%_1.5px_no-repeat,radial-gradient(circle_at_1px_50%,var(--g1)_2.5px,transparent_3px),radial-gradient(circle_at_calc(100%_-_1px)_50%,var(--g1)_2.5px,transparent_3px)] after:absolute after:top-1/2 after:left-1/2 after:size-[11px] after:-translate-x-1/2 after:-translate-y-1/2 after:rotate-45 after:bg-[color:var(--g1)] after:content-['']" />
+              <i className="absolute top-[220px] right-0 left-0 h-3.5 after:absolute after:top-1/2 after:left-1/2 after:size-4 after:-translate-x-1/2 after:-translate-y-1/2 after:rotate-45 after:animate-[pulse2_3.2s_ease-in-out_infinite] after:border-2 after:border-[color:var(--g1)] after:bg-[color:var(--bg)] after:content-['']" />
+              <i className="absolute right-0 bottom-4 left-0 h-3.5 before:absolute before:inset-0 before:bg-[linear-gradient(var(--g1),var(--g1))_center/100%_1.5px_no-repeat,radial-gradient(circle_at_1px_50%,var(--g1)_2.5px,transparent_3px),radial-gradient(circle_at_calc(100%_-_1px)_50%,var(--g1)_2.5px,transparent_3px)] after:absolute after:top-1/2 after:left-1/2 after:size-[11px] after:-translate-x-1/2 after:-translate-y-1/2 after:rotate-45 after:bg-[color:var(--g1)] after:content-['']" />
             </div>
-            <div className="kit-win kit-right">
+            <div className="relative h-[480px] overflow-hidden max-[760px]:h-[360px] max-[560px]:h-[300px]">
               <Track names={right} />
             </div>
           </Reveal>

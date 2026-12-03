@@ -7,6 +7,7 @@ const base = {
   strokeLinejoin: "round",
   "aria-hidden": "true",
 } as const;
+type IconProps = { className?: string };
 
 export const GithubIcon = () => (
   <svg {...base}>
@@ -30,8 +31,8 @@ export const MailIcon = () => (
     <path d="m22 6-10 7L2 6" />
   </svg>
 );
-export const ChatIcon = () => (
-  <svg {...base}>
+export const ChatIcon = ({ className }: IconProps) => (
+  <svg {...base} className={className}>
     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
     <path d="M8 9h8M8 13h5" />
   </svg>
@@ -59,14 +60,14 @@ export const ArrowDownIcon = () => (
     <path d="M12 5v14M6 13l6 6 6-6" />
   </svg>
 );
-export const SparkIcon = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+export const SparkIcon = ({ className }: IconProps) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" />
   </svg>
 );
-export const MoonIcon = () => (
+export const MoonIcon = ({ className }: IconProps) => (
   <svg
-    className="moon"
+    className={className}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -77,9 +78,9 @@ export const MoonIcon = () => (
     <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
   </svg>
 );
-export const SunIcon = () => (
+export const SunIcon = ({ className }: IconProps) => (
   <svg
-    className="sun"
+    className={className}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -137,8 +138,9 @@ export const CloseIcon = () => (
     <path d="M6 6l12 12M18 6L6 18" />
   </svg>
 );
-export const GearIcon = () => (
+export const GearIcon = ({ className }: IconProps) => (
   <svg
+    className={className}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"

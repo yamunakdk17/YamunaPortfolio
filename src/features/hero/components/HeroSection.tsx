@@ -231,7 +231,7 @@ export default function HeroSection({ cvUrl, profile }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="section relative flex min-h-[calc(100svh-4rem)] items-center !pl-5 !pt-16 !pb-8 sm:!pl-7 sm:!pt-20 sm:!pb-10">
+      className="relative flex min-h-[calc(100svh-4rem)] items-center px-5 py-12 sm:px-7">
       <div className="w-full max-w-none">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
           {/* Avatar */}
@@ -301,7 +301,7 @@ export default function HeroSection({ cvUrl, profile }: HeroSectionProps) {
 
         <div className="mt-4 h-px w-full max-w-[560px] bg-gradient-to-r from-[var(--g1)] via-[var(--g2)] to-transparent opacity-70" />
 
-        <p className="mt-4 max-w-2xl text-xl leading-relaxed text-[color:var(--muted)] sm:text-22px">
+        <p className="mt-4 max-w-2xl text-xl leading-relaxed text-[color:var(--muted)] sm:text-[22px]">
           {introduction}
         </p>
 

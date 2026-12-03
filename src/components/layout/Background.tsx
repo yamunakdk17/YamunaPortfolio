@@ -182,8 +182,17 @@ export default function Background() {
 
   return (
     <>
-      <div id="aurora" aria-hidden="true" hidden={!aurora} />
-      <canvas id="bg" ref={canvasRef} aria-hidden="true" hidden={!particles} />
+      <div
+        aria-hidden="true"
+        hidden={!aurora}
+        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_46%_38%_at_6%_-4%,color-mix(in_srgb,var(--g2)_62%,transparent),transparent_72%),radial-gradient(ellipse_42%_42%_at_102%_2%,color-mix(in_srgb,var(--g1)_55%,transparent),transparent_72%)] opacity-35 dark:opacity-100"
+      />
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        hidden={!particles}
+        className="pointer-events-none fixed inset-0 z-0 size-full"
+      />
     </>
   );
 }

@@ -1,43 +1,121 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import localFont from 'next/font/local';
+
 import { SITE } from '@/features/site/config';
-import './globals.css';
-import { Geist } from "next/font/google";
-import { cn } from "@/lib/utils";
+import { cn } from '@/lib/utils';
 import ReduxProvider from '@/lib/redux/Provider';
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+import './globals.css';
+
+const geist = localFont({
+  src: './fonts/Geist-100-900.woff2',
+  variable: '--font-geist',
+  weight: '100 900',
+  display: 'swap',
+});
+
+const syne = localFont({
+  src: './fonts/Syne-400-800.woff2',
+  variable: '--font-syne',
+  weight: '400 800',
+  display: 'swap',
+});
+
+const outfit = localFont({
+  src: './fonts/Outfit-100-900.woff2',
+  variable: '--font-outfit',
+  weight: '100 900',
+  display: 'swap',
+});
+
+const yellowtail = localFont({
+  src: './fonts/Yellowtail-400.woff2',
+  variable: '--font-yellowtail',
+  weight: '400',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: `${SITE.name} | ${SITE.role}`,
   description: SITE.description,
-  icons: { icon: '/favicon.svg' },
+  icons: {
+    icon: '/favicon.svg',
+  },
 };
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
 
-/* Runs before first paint so the saved theme and gradient are present before the page renders. */
-const bootScript = `document.documentElement.classList.add('js');try{var r=document.documentElement,c=JSON.parse(localStorage.getItem('portfolio-config')||'null'),l=c&&c.look||{},t=localStorage.getItem('theme')||l.theme;if(t!=='light'&&t!=='dark')t='dark';r.setAttribute('data-theme',t);[['--g1',l.g1],['--g2',l.g2]].forEach(function(x){if(typeof x[1]==='string'&&/^#[0-9a-fA-F]{6}$/.test(x[1]))r.style.setProperty(x[0],x[1])})}catch(e){document.documentElement.setAttribute('data-theme','dark')}`;
+/**
+ * Initialize theme and saved gradients before the first paint.
+ */
+const bootScript = `
+(function () {
+  try {
+    var root = document.documentElement;
+
+    var config = JSON.parse(
+      localStorage.getItem('portfolio-config') || 'null'
+    );
+
+    var look = config && config.look ? config.look : {};
+
+    var theme = localStorage.getItem('theme') || look.theme || 'dark';
+
+    if (theme !== 'light' && theme !== 'dark') {
+      theme = 'dark';
+    }
+
+    root.setAttribute('data-theme', theme);
+
+    [
+      ['--g1', look.g1],
+      ['--g2', look.g2]
+    ].forEach(function (item) {
+      if (
+        typeof item[1] === 'string' &&
+        /^#[0-9a-fA-F]{6}$/.test(item[1])
+      ) {
+        root.style.setProperty(item[0], item[1]);
+      }
+    });
+  } catch (error) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn("font-sans", geist.variable)}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cn(
+        'font-sans',
+        geist.variable,
+        syne.variable,
+        outfit.variable,
+        yellowtail.variable,
+      )}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font -- same Google Fonts request as the original site */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Outfit:wght@300..600&family=Yellowtail&display=swap"
-          rel="stylesheet"
+        <script
+          dangerouslySetInnerHTML={{
+            __html: bootScript,
+          }}
         />
-        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body>
+
+      <body className="min-h-screen antialiased">
         <noscript>
-          <p style={{ padding: '120px 24px', textAlign: 'center' }}>
+          <p className="p-8 text-center">
             This portfolio needs JavaScript to display its content.
           </p>
         </noscript>
+
         <ReduxProvider>{children}</ReduxProvider>
       </body>
     </html>

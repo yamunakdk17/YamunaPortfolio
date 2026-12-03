@@ -19,29 +19,26 @@ export default function Intro() {
     } catch {
       /* ignore */
     }
-    const root = document.documentElement;
-    root.classList.add('intro-on');
     setOn(true);
     const timer = setTimeout(() => {
       setOn(false);
-      root.classList.remove('intro-on', 'intro-skip-now');
     }, 5300);
     return () => clearTimeout(timer);
   }, [intro]);
 
   const skip = () => {
-    const root = document.documentElement;
-    root.classList.add('intro-skip-now');
     setOn(false);
-    setTimeout(() => root.classList.remove('intro-on', 'intro-skip-now'), 1300);
   };
 
   return (
-    <div id="intro" className={on ? 'on' : ''} aria-hidden="true" onClick={on ? skip : undefined}>
+    <div
+      className={on ? 'fixed inset-0 z-[900] grid cursor-pointer place-items-center bg-black animate-[introOut_0.9s_cubic-bezier(0.7,0,0.2,1)_3.3s_forwards]' : 'hidden'}
+      aria-hidden="true"
+      onClick={on ? skip : undefined}>
       {on ? (
         <>
-          <span className="intro-word">{SITE.introWord || 'hello'}</span>
-          <span className="intro-skip">Tap anywhere to skip</span>
+          <span className="px-[0.3em] font-[family-name:var(--font-yellowtail)] text-[clamp(5.5rem,22vw,11rem)] leading-[1.3] text-white [clip-path:inset(-20%_100%_-20%_0)] animate-[write_1.9s_cubic-bezier(0.65,0,0.35,1)_0.5s_forwards]">{SITE.introWord || 'hello'}</span>
+          <span className="absolute right-0 bottom-[calc(28px+env(safe-area-inset-bottom,0px))] left-0 text-center text-sm text-neutral-500">Tap anywhere to skip</span>
         </>
       ) : null}
     </div>

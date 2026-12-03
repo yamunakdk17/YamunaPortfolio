@@ -30,7 +30,13 @@ export async function listMessages(): Promise<ContactMessage[]> {
 }
 
 export async function addMessage(input: ContactInput): Promise<ContactMessage & { duplicate?: boolean }> {
-  const { submissionId, website: _website, ...fields } = input;
+  const { submissionId } = input;
+  const fields = {
+    name: input.name,
+    email: input.email,
+    subject: input.subject,
+    message: input.message,
+  };
   const submissionKey = submissionId || randomUUID();
   const db = await getDb();
 

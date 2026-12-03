@@ -152,7 +152,7 @@ export default function AdminProfileForm() {
 
   if (loading) {
     return (
-      <section className="rcard glass admin-content">
+      <section className="my-5 rounded-lg border border-border bg-card p-6 text-card-foreground max-sm:p-4">
         <div className="flex min-h-40 items-center justify-center">
           <LoaderCircle className="size-5 animate-spin" />
         </div>
@@ -161,12 +161,12 @@ export default function AdminProfileForm() {
   }
 
   return (
-    <section className="rcard glass admin-content">
-      <div className="admin-section-head">
+    <section className="my-5 rounded-lg border border-border bg-card p-6 text-card-foreground max-sm:p-4">
+      <div className="mb-5">
         <div>
-          <span className="chip">Profile</span>
-          <h2>Profile / Hero</h2>
-          <p>Manage the information displayed on your portfolio hero section.</p>
+          <span className="text-sm text-muted-foreground">Profile</span>
+          <h2 className="mt-1 text-xl font-semibold">Profile / Hero</h2>
+          <p className="text-sm text-muted-foreground">Manage the information displayed on your portfolio hero section.</p>
         </div>
       </div>
 
@@ -175,9 +175,9 @@ export default function AdminProfileForm() {
         className="space-y-6">
         <div className="grid gap-6 md:grid-cols-[180px_1fr]">
           <div className="space-y-3">
-            <span className="block text-sm font-medium text-black">Profile Image</span>
+            <span className="block text-sm font-medium text-foreground">Profile Image</span>
 
-            <div className="flex size-36 items-center justify-center overflow-hidden rounded-full border border-black/10 bg-gray-100">
+            <div className="flex size-36 items-center justify-center overflow-hidden rounded-full border border-border bg-muted">
               {displayedImage ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -186,13 +186,13 @@ export default function AdminProfileForm() {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <span className="text-3xl font-semibold text-gray-500">
+                <span className="text-3xl font-semibold text-muted-foreground">
                   {initials(name || 'Profile')}
                 </span>
               )}
             </div>
 
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-black/10 bg-white px-3 py-2 text-sm text-black hover:bg-gray-50">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground hover:bg-muted">
               {uploading ? (
                 <LoaderCircle className="size-4 animate-spin" />
               ) : (
@@ -212,7 +212,7 @@ export default function AdminProfileForm() {
             {imageUrl ? (
               <button
                 type="button"
-                className="block text-left text-sm text-gray-700 underline underline-offset-4"
+                className="block text-left text-sm text-muted-foreground underline underline-offset-4"
                 disabled={uploading || saving}
                 onClick={() => {
                   setValue('imageUrl', '', { shouldDirty: true, shouldValidate: true });
@@ -225,68 +225,68 @@ export default function AdminProfileForm() {
 
           <div className="grid gap-5 md:grid-cols-2">
             <div className="space-y-2">
-              <label htmlFor="name" className="block text-sm font-medium text-black">
+              <label htmlFor="name" className="block text-sm font-medium text-foreground">
                 Name
               </label>
 
               <input
                 id="name"
                 {...register('name')}
-                className="h-10 w-full rounded-md border border-black/10 bg-white px-3 text-sm text-black outline-none focus:border-black/30"
+                className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground outline-none focus:border-ring"
               />
 
               {errors.name && (
-                <p className="text-sm text-red-600">{errors.name.message}</p>
+                <p className="text-sm text-destructive">{errors.name.message}</p>
               )}
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="role" className="block text-sm font-medium text-black">
+              <label htmlFor="role" className="block text-sm font-medium text-foreground">
                 Role
               </label>
 
               <input
                 id="role"
                 {...register('role')}
-                className="h-10 w-full rounded-md border border-black/10 bg-white px-3 text-sm text-black outline-none focus:border-black/30"
+                className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground outline-none focus:border-ring"
               />
 
               {errors.role && (
-                <p className="text-sm text-red-600">{errors.role.message}</p>
+                <p className="text-sm text-destructive">{errors.role.message}</p>
               )}
             </div>
 
             <div className="space-y-2">
               <label
                 htmlFor="specialization"
-                className="block text-sm font-medium text-black">
+                className="block text-sm font-medium text-foreground">
                 Specialization
               </label>
 
               <input
                 id="specialization"
                 {...register('specialization')}
-                className="h-10 w-full rounded-md border border-black/10 bg-white px-3 text-sm text-black outline-none focus:border-black/30"
+                className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground outline-none focus:border-ring"
               />
 
               {errors.specialization && (
-                <p className="text-sm text-red-600">{errors.specialization.message}</p>
+                <p className="text-sm text-destructive">{errors.specialization.message}</p>
               )}
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="location" className="block text-sm font-medium text-black">
+              <label htmlFor="location" className="block text-sm font-medium text-foreground">
                 Location
               </label>
 
               <input
                 id="location"
                 {...register('location')}
-                className="h-10 w-full rounded-md border border-black/10 bg-white px-3 text-sm text-black outline-none focus:border-black/30"
+                className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground outline-none focus:border-ring"
               />
 
               {errors.location && (
-                <p className="text-sm text-red-600">{errors.location.message}</p>
+                <p className="text-sm text-destructive">{errors.location.message}</p>
               )}
             </div>
           </div>
@@ -294,9 +294,9 @@ export default function AdminProfileForm() {
 
         <div className="space-y-3">
           <div>
-            <h3 className="text-sm font-semibold text-black">Hero text colors</h3>
+            <h3 className="text-sm font-semibold text-foreground">Hero text colors</h3>
 
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted-foreground">
               Choose the colors used for your name and role.
             </p>
           </div>
@@ -311,17 +311,17 @@ export default function AdminProfileForm() {
               <label
                 key={field}
                 htmlFor={field}
-                className="flex items-center gap-3 text-sm font-medium text-black">
+                className="flex items-center gap-3 text-sm font-medium text-foreground">
                 <input
                   id={field}
                   type="color"
                   {...register(field)}
-                  className="size-10 cursor-pointer rounded border border-black/10 bg-white p-1"
+                  className="size-10 cursor-pointer rounded border border-border bg-background p-1"
                 />
 
                 <span>
                   {label}{' '}
-                  <span className="font-normal text-gray-600">
+                  <span className="font-normal text-muted-foreground">
                     {watch(field).toUpperCase()}
                   </span>
                 </span>
@@ -331,7 +331,7 @@ export default function AdminProfileForm() {
         </div>
 
         <div>
-          <h3 className="mb-4 text-sm font-semibold">Social links</h3>
+          <h3 className="mb-4 text-sm font-semibold text-foreground">Social links</h3>
 
           <div className="grid gap-5 md:grid-cols-2">
             {(
@@ -343,7 +343,7 @@ export default function AdminProfileForm() {
               ] as const
             ).map(([field, label, placeholder]) => (
               <div className="space-y-2" key={field}>
-                <label htmlFor={field} className="block text-sm font-medium text-black">
+                <label htmlFor={field} className="block text-sm font-medium text-foreground">
                   {label}
                 </label>
 
@@ -352,11 +352,11 @@ export default function AdminProfileForm() {
                   type={field === 'email' ? 'email' : 'url'}
                   placeholder={placeholder}
                   {...register(field)}
-                  className="h-10 w-full rounded-md border border-black/10 bg-white px-3 text-sm text-black outline-none focus:border-black/30"
+                  className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground outline-none focus:border-ring"
                 />
 
                 {errors[field] && (
-                  <p className="text-sm text-red-600">{errors[field]?.message}</p>
+                  <p className="text-sm text-destructive">{errors[field]?.message}</p>
                 )}
               </div>
             ))}
@@ -367,8 +367,8 @@ export default function AdminProfileForm() {
           <p
             className={
               message.includes('success') || message.includes('uploaded')
-                ? 'text-sm text-gray-700'
-                : 'text-sm text-red-600'
+                ? 'text-sm text-muted-foreground'
+                : 'text-sm text-destructive'
             }>
             {message}
           </p>
@@ -378,7 +378,7 @@ export default function AdminProfileForm() {
           <button
             type="submit"
             disabled={saving || uploading}
-            className="inline-flex items-center gap-2 rounded-md bg-black px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50">
+            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50">
             {saving ? (
               <LoaderCircle className="size-4 animate-spin" />
             ) : (

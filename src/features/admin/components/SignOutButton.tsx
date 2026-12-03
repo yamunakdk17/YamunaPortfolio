@@ -21,12 +21,12 @@ export default function SignOutButton() {
   };
 
   return (
-    <div className="admin-signout">
-      <button className="btn btn-out" type="button" disabled={busy} onClick={logout}>
+    <div className="grid gap-1.5">
+      <button data-slot="signout-button" className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50" type="button" disabled={busy} onClick={logout}>
         <LogOut size={16} aria-hidden="true" />
-        <span>{busy ? 'Signing out...' : 'Sign out'}</span>
+        <span data-slot="signout-label">{busy ? 'Signing out...' : 'Sign out'}</span>
       </button>
-      {error ? <span role="alert">{error}</span> : null}
+      {error ? <span className="text-xs text-destructive" role="alert">{error}</span> : null}
     </div>
   );
 }
