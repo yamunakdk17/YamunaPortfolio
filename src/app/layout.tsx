@@ -109,7 +109,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
 
-      <body className="min-h-screen antialiased">
+      <body className="min-h-screen antialiased [html.has-cursor_&]:!cursor-none [html.has-cursor_&_*]:!cursor-none">
         <noscript>
           <p className="p-8 text-center">
             This portfolio needs JavaScript to display its content.

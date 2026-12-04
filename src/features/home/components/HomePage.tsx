@@ -2,6 +2,7 @@ import Marquee from '@/components/layout/Marquee';
 
 import HeroSection from '@/features/hero/components/HeroSection';
 import AboutSection from '@/features/about/components/AboutSection';
+import ServicesSection from '@/features/about/components/ServicesSection';
 import ProjectsSection from '@/features/projects/components/ProjectsSection';
 import StackSection from '@/features/stack/components/StackSection';
 import ResumeSection from '@/features/resume/components/ResumeSection';
@@ -31,6 +32,9 @@ export default async function HomePage() {
         cvUrl={content.cvUrl}
         profile={content.profile}
       />
+
+      {/* Services */}
+      <ServicesSection />
 
       {/* Skills / Technology Stack */}
       <StackSection stack={content.stack} />

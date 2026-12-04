@@ -11,8 +11,28 @@ export default function Footer({ profile }: { profile: HeroProfile }) {
   ].filter(([, href]) => href);
 
   return (
-    <footer className="mx-auto mt-[clamp(3rem,6vw,5rem)] max-w-[1240px] px-[clamp(16px,3vw,32px)] pb-10 text-[0.92rem] text-[color:var(--muted)]" id="foot">
-      <p className="mb-[26px] overflow-hidden text-center font-[family-name:var(--display)] text-[clamp(2.6rem,10.5vw,8.5rem)] leading-[1.05] font-extrabold tracking-[-0.04em] whitespace-nowrap bg-gradient-to-b from-[color-mix(in_srgb,var(--g2)_60%,transparent)] to-transparent bg-clip-text text-transparent select-none" aria-hidden="true">
+    <footer
+      className="relative z-[1] mx-auto mt-[clamp(3rem,6vw,5rem)] max-w-[1240px] px-[clamp(16px,3vw,32px)] pb-10 text-[0.92rem] text-[color:var(--muted)]"
+      id="foot">
+      <p
+        className="
+    mb-[26px]
+    w-full
+    text-full
+    font-[family-name:var(--display)]
+    text-[clamp(1.5rem,5.5vw,5rem)]
+    leading-[1.05]
+    font-extrabold
+    tracking-[-0.04em]
+    whitespace-nowrap
+    bg-gradient-to-b
+    from-[color-mix(in_srgb,var(--g2)_60%,transparent)]
+    to-transparent
+    bg-clip-text
+    text-transparent
+    select-none
+  "
+        aria-hidden="true">
         {profile.name || SITE.name}
       </p>
       <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-3 border-t border-[color:var(--line)] pt-[26px]">

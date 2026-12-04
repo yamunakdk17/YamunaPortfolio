@@ -7,7 +7,8 @@ export const SITE = {
   chip: "Let's meet!",
   specialization: 'Full Stack Developer',
   location: 'Kathmandu, Nepal',
-  intro: 'I design interfaces, build APIs and shape databases, then ship them as complete web apps.',
+  intro:
+    'I design interfaces, build APIs and shape databases, then ship them as complete web apps.',
   email: 'yamunakdk7@gmail.com',
   phone: '',
   github: 'https://github.com/yamunakdk17',
@@ -36,12 +37,28 @@ export const SECTIONS: SectionConfig[] = [
   {
     id: 'work',
     nav: true,
-    label: 'Portfolio',
-    kicker: 'Portfolio',
+    label: 'Project',
+    kicker: 'Project',
     title: "Projects I've {built}, start to finish.",
     lead: "From the first screen to the last query. Here are a few I'm proud of.",
   },
-  { id: 'about', nav: true, label: 'About Me', kicker: 'About me', title: 'Turning ideas into {working software}.', lead: '' },
+  {
+    id: 'about',
+    nav: true,
+    label: 'About Me',
+    kicker: 'About me',
+    title: 'Turning ideas into {working software}.',
+    lead: '',
+  },
+  {
+    id: 'services',
+    nav: true,
+    label: 'Services',
+    kicker: 'Services',
+    title: 'Turning ideas into {working software}.',
+    lead: '',
+  },
+
   {
     id: 'stack',
     nav: true,
@@ -50,7 +67,14 @@ export const SECTIONS: SectionConfig[] = [
     title: 'The tools I reach for {every day}.',
     lead: 'From the browser to the server and the database behind it.',
   },
-  { id: 'resume', nav: true, label: 'Resume', kicker: 'Resume', title: 'Education and {experience}.', lead: '' },
+  {
+    id: 'resume',
+    nav: true,
+    label: 'Resume',
+    kicker: 'Resume',
+    title: 'Education and {experience}.',
+    lead: '',
+  },
   {
     id: 'achievements',
     nav: true,
@@ -69,9 +93,30 @@ export const SECTIONS: SectionConfig[] = [
   },
 ];
 
-export const section = (id: SectionConfig['id']) => SECTIONS.find((item) => item.id === id)!;
+export const section = (id: SectionConfig['id']) =>
+  SECTIONS.find((item) => item.id === id)!;
 
-export const MARQUEE = ['React', 'Node.js', 'Express', 'MySQL', 'REST APIs', 'Tailwind CSS', 'JavaScript', 'Git', 'Docker'];
+export const sectionSlug = (id: SectionConfig['id']) => {
+  if (id === 'work') return 'project';
+  if (id === 'about') return 'about-me';
+  if (id === 'stack') return 'tech-stack';
+  return id;
+};
+
+export const sectionFromSlug = (slug: string) =>
+  SECTIONS.find((item) => sectionSlug(item.id) === slug);
+
+export const MARQUEE = [
+  'React',
+  'Node.js',
+  'Express',
+  'MySQL',
+  'REST APIs',
+  'Tailwind CSS',
+  'JavaScript',
+  'Git',
+  'Docker',
+];
 
 export const STACK_LABELS: [string, string] = ['What people see', 'What makes it work'];
 

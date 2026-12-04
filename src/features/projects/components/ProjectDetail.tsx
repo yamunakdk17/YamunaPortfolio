@@ -1,46 +1,3 @@
-// import { safeUrl } from '@/lib/utils';
-// import type { Project } from '../types';
-
-// export default function ProjectDetail({ project }: { project: Project }) {
-//   return (
-//     <section className="section public-project-detail">
-//       <a className="btn btn-text back-projects" href="/projects">
-//         ← Back to projects
-//       </a>
-//       <article className="project-detail-card rcard glass">
-//         {project.image ? (
-//           // eslint-disable-next-line @next/next/no-img-element -- admin-supplied and runtime-uploaded sources
-//           <img className="project-detail-image" src={project.image} alt={`${project.title} project`} />
-//         ) : null}
-//         <div className="project-detail-content">
-//           <span className="chip">Project</span>
-//           <h1 className="grad">{project.title}</h1>
-//           <p>{project.description}</p>
-//           {project.tags.length ? (
-//             <ul className="ptags project-detail-tags">
-//               {project.tags.map((tag) => (
-//                 <li key={tag}>{tag}</li>
-//               ))}
-//             </ul>
-//           ) : null}
-//           <div className="project-detail-links">
-//             {project.demo ? (
-//               <a className="btn btn-grad" href={safeUrl(project.demo)} target="_blank" rel="noopener noreferrer">
-//                 Live project
-//               </a>
-//             ) : null}
-//             {project.code ? (
-//               <a className="btn btn-out" href={safeUrl(project.code)} target="_blank" rel="noopener noreferrer">
-//                 GitHub
-//               </a>
-//             ) : null}
-//           </div>
-//         </div>
-//       </article>
-//     </section>
-//   );
-// }
-
 import Link from 'next/link';
 
 import { safeUrl } from '@/lib/utils';
@@ -49,7 +6,9 @@ import type { Project } from '../types';
 export default function ProjectDetailsPage({ project }: { project: Project }) {
   return (
     <section className="min-h-[60vh] pt-[clamp(3.5rem,7vw,6rem)]">
-      <Link className="mb-[18px] inline-flex rounded-full px-1.5 py-3.5 font-[family-name:var(--display)] font-semibold text-[color:var(--muted)] no-underline transition-colors hover:text-[color:var(--text)]" href="/projects">
+      <Link
+        className="mb-[18px] inline-flex rounded-full px-1.5 py-3.5 font-[family-name:var(--display)] font-semibold text-[color:var(--muted)] no-underline transition-colors hover:text-[color:var(--text)]"
+        href="/projects">
         ← Back to projects
       </Link>
 
@@ -57,23 +16,35 @@ export default function ProjectDetailsPage({ project }: { project: Project }) {
         {project.image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            className="block max-h-[min(58vh,620px)] w-full rounded-[20px] object-cover"
+            className="block max-h-[min(75vh,650px)] w-full rounded-[20px] object-cover"
             src={project.image}
             alt={`${project.title} project`}
           />
         ) : null}
 
         <div className="pt-[clamp(18px,4vw,42px)] pb-1">
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[color:var(--line-strong)] bg-[color-mix(in_srgb,var(--card)_60%,transparent)] px-4 py-[7px] font-[family-name:var(--display)] text-sm font-medium">Project</span>
+          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[color:var(--line-strong)] bg-[color-mix(in_srgb,var(--card)_60%,transparent)] px-4 py-[7px] font-[family-name:var(--display)] text-sm font-medium">
+            Project
+          </span>
 
-          <h1 className="my-[18px] break-words bg-gradient-to-r from-[color:var(--g1)] to-[color:var(--g2)] bg-clip-text font-[family-name:var(--display)] text-[clamp(2rem,4vw,3.4rem)] leading-[1.15] font-bold text-transparent">{project.title}</h1>
+          <h1 className="my-[18px] break-words bg-gradient-to-r from-[color:var(--g1)] to-[color:var(--g2)] bg-clip-text font-[family-name:var(--display)] text-[clamp(2rem,4vw,3.4rem)] leading-[1.15] font-bold text-transparent">
+            {project.title}
+          </h1>
 
-          {project.description ? <p className="max-w-[75ch] whitespace-pre-line text-[color:var(--muted)]">{project.description}</p> : null}
+          {project.description ? (
+            <p className="max-w-[75ch] whitespace-pre-line text-[color:var(--muted)]">
+              {project.description}
+            </p>
+          ) : null}
 
           {project.tags.length > 0 ? (
             <ul className="mt-[22px] flex list-none flex-wrap gap-2 p-0">
               {project.tags.map((tag) => (
-                <li className="rounded-full bg-[color:var(--muted-surface)] px-[18px] py-[7px] font-[family-name:var(--display)] text-[0.9rem] font-medium text-[color:var(--text)]" key={tag}>{tag}</li>
+                <li
+                  className="rounded-full bg-[color:var(--muted-surface)] px-[18px] py-[7px] font-[family-name:var(--display)] text-[0.9rem] font-medium text-[color:var(--text)]"
+                  key={tag}>
+                  {tag}
+                </li>
               ))}
             </ul>
           ) : null}

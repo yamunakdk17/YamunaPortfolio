@@ -6,7 +6,6 @@ import Footer from '@/components/layout/Footer';
 import Intro from '@/components/layout/Intro';
 import Nav from '@/components/layout/Nav';
 import ScrollUI from '@/components/layout/ScrollUI';
-import Spotlight from '@/components/layout/Spotlight';
 import Toast from '@/components/ui/Toast';
 import { SiteSettingsProvider } from '@/features/site/components/SiteSettingsProvider';
 import { SECTIONS } from '@/features/site/config';
@@ -25,7 +24,6 @@ export default async function PublicLayout({ children }: { children: ReactNode }
       <Cursor />
       <Intro />
       <ScrollUI />
-      <Spotlight />
       <div className="relative z-[1] mx-auto max-w-[1240px] px-[clamp(16px,3vw,32px)] pt-3.5">
         <Nav sections={SECTIONS} />
         <main id="main">{children}</main>

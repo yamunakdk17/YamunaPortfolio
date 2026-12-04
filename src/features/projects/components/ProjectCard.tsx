@@ -184,7 +184,7 @@ export default function ProjectCard({
       as="article"
       ref={ref}
       data-cursor-hover
-      className={`group relative isolate aspect-[1.18] overflow-hidden rounded-[28px] border border-transparent bg-[var(--c1)] text-[#2a1b33] transition-transform duration-300 hover:-translate-y-1 after:pointer-events-none after:absolute after:inset-0 after:z-[1] after:rounded-[inherit] after:bg-[linear-gradient(to_top,var(--c1)_36%,color-mix(in_srgb,var(--c1)_72%,transparent)_58%,transparent_84%)] after:opacity-0 after:transition-opacity after:duration-300 hover:after:opacity-100 focus-within:after:opacity-100 ${hasImage ? 'text-white after:bg-[linear-gradient(to_top,rgba(0,0,0,0.88)_32%,rgba(0,0,0,0.4)_62%,transparent_86%)]' : ''} ${className}`.trim()}
+      className={`group relative isolate aspect-[1.18] overflow-hidden rounded-[28px] border border-transparent bg-[var(--c1)] text-[#2a1b33] transition-transform duration-300 hover:-translate-y-1 after:pointer-events-none after:absolute after:inset-0 after:z-[1] after:rounded-[inherit] after:bg-[linear-gradient(to_top,var(--c1)_36%,color-mix(in_srgb,var(--c1)_72%,transparent)_58%,transparent_84%)] after:opacity-0 after:transition-opacity after:duration-300 hover:after:opacity-100 focus-within:after:opacity-100 [@media(min-width:1024px)_and_(max-width:1279px)]:aspect-[1.28] ${hasImage ? 'text-white after:bg-[linear-gradient(to_top,rgba(0,0,0,0.88)_32%,rgba(0,0,0,0.4)_62%,transparent_86%)]' : ''} ${className}`.trim()}
       style={{ '--c1': color } as CSSProperties}
       onPointerMove={onMove}
       onPointerLeave={onLeave}>

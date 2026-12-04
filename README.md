@@ -6,6 +6,8 @@ Full-stack portfolio built with the Next.js App Router. The public site, admin a
 
 Next.js 15 (App Router) · React 19 · TypeScript · Redux Toolkit + RTK Query · MySQL (`mysql2`) · Zod 4 · Nodemailer · jose (signed session cookie) · Tailwind CSS v4
 
+Feature and admin UI styling uses Tailwind utilities in the component files. `src/app/globals.css` is the Tailwind entry point and contains shared theme tokens, browser-level defaults, and the few animations used by components. Geist, Outfit, Syne, and Yellowtail are bundled under `src/app/fonts` and loaded with `next/font/local`; no remote font service is required.
+
 ## Structure
 
 ```text

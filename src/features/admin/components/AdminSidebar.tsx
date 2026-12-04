@@ -45,7 +45,7 @@ export default function AdminSidebar() {
         </button>
       </div>
       {mobileOpen && <button type="button" className="fixed inset-0 z-[55] border-0 bg-black/40 lg:hidden" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
-      <aside className={`fixed inset-y-0 left-0 z-[60] flex h-dvh w-[min(290px,calc(100vw-54px))] -translate-x-[105%] flex-col gap-3.5 overflow-x-hidden border-r border-border bg-card px-3 py-[18px] shadow-[12px_0_36px_rgb(0_0_0/12%)] transition-transform duration-200 lg:sticky lg:top-0 lg:h-svh lg:w-64 lg:translate-x-0 lg:shadow-none ${collapsed ? 'is-collapsed lg:w-[76px]' : ''} ${mobileOpen ? 'translate-x-0' : ''}`}>
+      <aside data-collapsed={collapsed ? 'true' : undefined} className={`fixed inset-y-0 left-0 z-[60] flex h-dvh w-[min(290px,calc(100vw-54px))] -translate-x-[105%] flex-col gap-3.5 overflow-x-hidden border-r border-border bg-card px-3 py-[18px] shadow-[12px_0_36px_rgb(0_0_0/12%)] transition-transform duration-200 lg:sticky lg:top-0 lg:h-svh lg:w-64 lg:translate-x-0 lg:shadow-none ${collapsed ? 'lg:w-[76px]' : ''} ${mobileOpen ? 'translate-x-0' : ''}`}>
         <div className={`flex min-h-[42px] items-center justify-between ${hideLabels ? 'lg:flex-col' : ''}`}>
           <Link className={`flex min-w-0 items-center gap-2.5 px-1.5 py-1 font-[family-name:var(--display)] text-[0.95rem] font-bold text-foreground no-underline ${hideLabels ? 'lg:justify-center' : ''}`} href="/admin" title="Portfolio Admin">
             <span className="grid size-[34px] flex-none place-items-center rounded-[10px] bg-primary text-primary-foreground font-bold">P</span>{!hideLabels && <span className="truncate">Portfolio Admin</span>}

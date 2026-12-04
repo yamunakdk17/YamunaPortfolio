@@ -22,7 +22,7 @@ export interface SiteSettings {
 }
 
 export interface SectionConfig {
-  id: 'work' | 'about' | 'stack' | 'resume' | 'achievements' | 'contact';
+  id: 'work' | 'about' | 'services' | 'stack' | 'resume' | 'achievements' | 'contact';
   nav: boolean;
   label: string;
   kicker: string;

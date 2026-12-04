@@ -47,7 +47,7 @@ export default async function ProjectsPage() {
               key={project.id}
               project={project}
               index={index}
-              className="min-h-[340px] aspect-auto"
+              className="min-h-[340px] aspect-auto [@media(min-width:1024px)_and_(max-width:1279px)]:aspect-[1.28]"
             />
           ))}
         </div>
