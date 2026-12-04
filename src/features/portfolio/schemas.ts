@@ -54,7 +54,15 @@ export const collectionSchemas = {
       when: z.string().trim().default(''),
       description: z.string().trim().default(''),
       image: z.string().trim().max(500).default(''),
-      url: z.string().trim().max(500).url('Enter a valid certificate URL.').or(z.literal('')).default(''),
+      url: z
+        .string()
+        .trim()
+        .max(500)
+        .default('')
+        .refine(
+          (value) => !value || /^\/uploads\/[a-zA-Z0-9._-]+\.pdf$/i.test(value) || /^https?:\/\//i.test(value),
+          'Certificate must be an uploaded PDF or a valid HTTP(S) URL.',
+        ),
       published,
     }),
   ),

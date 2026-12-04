@@ -12,6 +12,9 @@ export const saveAdminAbout = (payload: About) =>
 export const uploadAdminCv = (data: string) =>
   unwrapRequest(store.dispatch(portfolioApi.endpoints.uploadAdminCv.initiate(data)));
 
+export const uploadAdminCertificate = (data: string) =>
+  unwrapRequest(store.dispatch(portfolioApi.endpoints.uploadCertificate.initiate(data)));
+
 export const removeAdminCv = () => unwrapRequest(store.dispatch(portfolioApi.endpoints.removeAdminCv.initiate()));
 
 export const getAdminHero = () =>

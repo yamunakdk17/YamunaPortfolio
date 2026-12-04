@@ -140,8 +140,8 @@ export async function replaceCollection<K extends CollectionName>(
   name: K,
   items: (Omit<CollectionMap[K], 'id'> & { id?: string })[],
 ): Promise<CollectionMap[K][]> {
-  const previousImages = name === 'achievements'
-    ? (await readCollection('achievements')).map((achievement) => achievement.image).filter(Boolean)
+  const previousUploads = name === 'achievements'
+    ? (await readCollection('achievements')).flatMap((achievement) => [achievement.image, achievement.url]).filter(Boolean)
     : [];
   const withIds = items.map((item) => ({
     ...item,
@@ -202,11 +202,11 @@ export async function replaceCollection<K extends CollectionName>(
   }
 
   if (name === 'achievements') {
-    const retainedImages = new Set(
-      (withIds as unknown as CollectionMap['achievements'][]).map((achievement) => achievement.image),
+    const retainedUploads = new Set(
+      (withIds as unknown as CollectionMap['achievements'][]).flatMap((achievement) => [achievement.image, achievement.url]),
     );
-    for (const image of previousImages) {
-      if (!retainedImages.has(image)) await removeUploadIfUnused(image);
+    for (const upload of previousUploads) {
+      if (!retainedUploads.has(upload)) await removeUploadIfUnused(upload);
     }
   }
 

@@ -5,15 +5,16 @@ import { useState, type FormEvent } from 'react';
 import { ArrowIcon } from '@/components/ui/Icons';
 import { saveAdminExperience } from '@/features/admin/experience/api';
 import { saveAdminEducation } from '@/features/admin/education/api';
-import { saveAdminAchievements } from '@/features/admin/achievements/api';
+import { saveAdminAchievements, uploadAdminCertificate } from '@/features/admin/achievements/api';
 import type { TimelineEntry, Achievement } from '@/features/portfolio/types';
 import { uploadImage } from '@/features/projects/api';
 import { fileToDataUrl } from '@/lib/api/client';
+import { safeUrl } from '@/lib/utils';
 
 type Item = { id: string; published: boolean; [key: string]: string | boolean };
 type FieldDef = { key: string; label: string; textarea?: boolean; required?: boolean; inputType?: 'text' | 'url' };
 
-const FIELDS: Record<'experience' | 'education' | 'achievements', { fields: FieldDef[]; imageLabel?: string }> = {
+const FIELDS: Record<'experience' | 'education' | 'achievements', { fields: FieldDef[]; imageLabel?: string; certificateLabel?: string }> = {
   experience: {
     fields: [
       { key: 'when', label: 'When' },
@@ -35,10 +36,10 @@ const FIELDS: Record<'experience' | 'education' | 'achievements', { fields: Fiel
       { key: 'title', label: 'Title', required: true },
       { key: 'issuer', label: 'Issuer' },
       { key: 'when', label: 'Date' },
-      { key: 'url', label: 'Certificate URL', inputType: 'url' },
       { key: 'description', label: 'Description', textarea: true },
     ],
     imageLabel: 'Certificate image',
+    certificateLabel: 'Certificate PDF',
   },
 };
 
@@ -54,6 +55,7 @@ const emptyItem = (type: Props['type']): Item => ({
   published: true,
   ...Object.fromEntries(FIELDS[type].fields.map((field) => [field.key, ''])),
   ...(FIELDS[type].imageLabel ? { image: '' } : {}),
+  ...(FIELDS[type].certificateLabel ? { url: '' } : {}),
 });
 
 export default function AdminCollectionEditor({ type, title, description, items: initial }: Props) {
@@ -127,6 +129,33 @@ export default function AdminCollectionEditor({ type, title, description, items:
       setForm((value) => ({ ...value, image: result.url || '' }));
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : 'Could not upload the image.');
+    } finally {
+      setUploading(false);
+      input.value = '';
+    }
+  };
+
+  const onCertificate = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const input = event.target;
+    const file = input.files?.[0];
+    if (!file) return;
+    if (file.type !== 'application/pdf') {
+      setError('Upload a PDF certificate.');
+      input.value = '';
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setError('PDF must be smaller than 10 MB.');
+      input.value = '';
+      return;
+    }
+    setUploading(true);
+    setError('');
+    try {
+      const result = await uploadAdminCertificate(await fileToDataUrl(file));
+      setForm((value) => ({ ...value, url: result.url }));
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : 'Could not upload the certificate.');
     } finally {
       setUploading(false);
       input.value = '';
@@ -219,6 +248,36 @@ export default function AdminCollectionEditor({ type, title, description, items:
                     Remove image
                   </button>
                 </>
+              ) : null}
+            </div>
+          ) : null}
+
+          {config.certificateLabel ? (
+            <div className="grid gap-2">
+              <label className="grid gap-2 text-sm" htmlFor={`certificate-${type}`}>
+                {config.certificateLabel}
+                <input
+                  id={`certificate-${type}`}
+                  type="file"
+                  accept="application/pdf,.pdf"
+                  onChange={onCertificate}
+                  disabled={uploading}
+                />
+              </label>
+              {uploading ? <small className="text-muted-foreground">Uploading PDF...</small> : null}
+              {form.url ? (
+                <div className="flex flex-wrap items-center gap-3 text-sm">
+                  <a className="text-primary underline-offset-4 hover:underline" href={safeUrl(String(form.url))} target="_blank" rel="noopener noreferrer">
+                    View current certificate
+                  </a>
+                  <button
+                    className="rounded-md border border-border px-3 py-1.5 text-destructive hover:bg-muted"
+                    type="button"
+                    onClick={() => setForm((value) => ({ ...value, url: '' }))}
+                    disabled={uploading || busy}>
+                    Remove certificate
+                  </button>
+                </div>
               ) : null}
             </div>
           ) : null}

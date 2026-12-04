@@ -35,10 +35,10 @@ export async function saveImageUpload(dataUrl: string): Promise<string> {
 
 export async function savePdfUpload(dataUrl: string): Promise<string> {
   const match = /^data:application\/pdf;base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl);
-  if (!match) throw new HttpError(400, 'Upload a PDF CV only.');
+  if (!match) throw new HttpError(400, 'Upload a PDF file only.');
   const buffer = Buffer.from(match[1], 'base64');
   if (!buffer.length || buffer.length > 10 * 1024 * 1024) {
-    throw new HttpError(413, 'CV must be smaller than 10 MB.');
+    throw new HttpError(413, 'PDF must be smaller than 10 MB.');
   }
   if (buffer.toString('ascii', 0, 4) !== '%PDF') {
     throw new HttpError(400, 'The file contents do not match a valid PDF.');
@@ -56,7 +56,10 @@ export async function removeUploadIfUnused(url: string): Promise<void> {
     if (db.kind === 'mysql') {
       const [projects] = await db.pool.query<Row[]>('SELECT id FROM projects WHERE image = ? LIMIT 1', [url]);
       const [profile] = await db.pool.query<Row[]>('SELECT id FROM profile WHERE image_url = ? LIMIT 1', [url]);
-      const [certifications] = await db.pool.query<Row[]>('SELECT id FROM certifications WHERE certificate_image = ? LIMIT 1', [url]);
+      const [certifications] = await db.pool.query<Row[]>(
+        'SELECT id FROM certifications WHERE certificate_image = ? OR certificate_url = ? LIMIT 1',
+        [url, url],
+      );
       const [cv] = await db.pool.query<Row[]>(
         'SELECT setting_key FROM site_settings WHERE setting_key = ? AND setting_value = ? LIMIT 1',
         ['cv_url', url],
@@ -66,7 +69,7 @@ export async function removeUploadIfUnused(url: string): Promise<void> {
       const store = await readJsonStore();
       const referenced = store.projects.some((project) => project.image === url)
         || store.heroProfile?.imageUrl === url
-        || store.achievements.some((achievement) => achievement.image === url)
+        || store.achievements.some((achievement) => achievement.image === url || achievement.url === url)
         || store.siteSettings?.cvUrl === url;
       if (referenced) return;
     }

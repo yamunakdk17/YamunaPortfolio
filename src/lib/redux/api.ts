@@ -56,6 +56,9 @@ export const portfolioApi = createApi({
     uploadImage: build.mutation<{ url: string }, string>({
       query: (data) => ({ url: '/admin/uploads', method: 'POST', body: { data } }),
     }),
+    uploadCertificate: build.mutation<{ url: string }, string>({
+      query: (data) => ({ url: '/admin/uploads/certificate', method: 'POST', body: { data } }),
+    }),
     getAdminAbout: build.query<About, void>({ query: () => '/admin/about', providesTags: ['About'] }),
     saveAdminAbout: build.mutation<About, About>({
       query: (body) => ({ url: '/admin/about', method: 'PUT', body }),

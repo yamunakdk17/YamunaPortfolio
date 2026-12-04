@@ -1,4 +1,5 @@
 import Reveal from '@/components/ui/Reveal';
+import { ArrowIcon } from '@/components/ui/Icons';
 import SectionHead from '@/components/ui/SectionHead';
 import { section } from '@/features/site/config';
 import type { Achievement } from '@/features/portfolio/types';
@@ -20,88 +21,82 @@ export default function AchievementsSection({
     <section className="pt-[clamp(3.5rem,7vw,6rem)]" id={sec.id}>
       <SectionHead sec={sec} />
 
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(270px,1fr))] gap-[18px]">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-5">
         {achievements.length ? (
-          achievements.map((achievement) => {
-            const certificateUrl = achievement.url ? safeUrl(achievement.url) : '';
-
+          achievements.map((achievement, index) => {
+            const certificateUrl =
+              [achievement.url, achievement.image]
+                .filter(Boolean)
+                .map(safeUrl)
+                .find((url) => url !== '#') || '';
             const isPdf = certificateUrl ? isPdfSource(certificateUrl) : false;
+            const metadata = [achievement.issuer, achievement.when].filter(Boolean);
 
             return (
               <Reveal
                 as="article"
-                className="flex flex-col gap-3 rounded-[28px] border border-[color:var(--line)] bg-[color:var(--card)] p-[26px]"
+                className={`group relative flex min-h-[390px] flex-col overflow-hidden rounded-[26px] border border-[color:var(--line)] bg-[color:var(--card)] p-6 transition-colors hover:border-[color-mix(in_srgb,var(--g2)_55%,var(--line))] sm:p-7 ${achievements.length % 2 === 1 && index === achievements.length - 1 ? 'sm:col-span-2' : ''}`}
                 key={achievement.id}>
-                <span className="grid size-12 place-items-center rounded-2xl border border-[color-mix(in_srgb,var(--g1)_45%,var(--line))] bg-[color-mix(in_srgb,var(--g1)_9%,transparent)] font-[family-name:var(--display)] text-sm font-bold text-[color:var(--g2)]">
-                  {achievement.title.slice(0, 3)}
-                </span>
-
-                <h3 className="mt-1.5 font-[family-name:var(--display)] text-xl leading-[1.2] font-bold">
+                <h3 className="font-[family-name:var(--display)] text-[1.4rem] leading-[1.2] font-bold sm:text-2xl">
                   {achievement.title}
                 </h3>
 
-                <p className="m-0 text-[0.97rem] text-[color:var(--muted)]">
-                  {achievement.description}
-                </p>
+                {metadata.length ? (
+                  <ul
+                    className="mt-3 flex flex-wrap gap-2"
+                    aria-label="Certification details">
+                    {metadata.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-full border border-[color:var(--line)] px-3 py-1 text-xs text-[color:var(--muted)]">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
 
-                {achievement.issuer ? (
-                  <p className="m-0 text-[0.85rem] text-[color:var(--muted)]">
-                    {achievement.issuer}
-                    {achievement.when ? ` · ${achievement.when}` : ''}
-                  </p>
-                ) : achievement.when ? (
-                  <p className="m-0 text-[0.85rem] text-[color:var(--muted)]">
-                    {achievement.when}
+                {achievement.description ? (
+                  <p className="mt-4 max-w-[72ch] text-[0.97rem] leading-relaxed text-[color:var(--muted)]">
+                    {achievement.description}
                   </p>
                 ) : null}
 
-                {/* Certificate image */}
-                {achievement.image && isImageSource(achievement.image) ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    className="w-full max-h-[220px] rounded-xl border border-[color:var(--line)] bg-[color:var(--bg)] object-contain"
-                    src={achievement.image}
-                    alt={`${achievement.title} certificate`}
-                    loading="lazy"
-                  />
-                ) : null}
-
-                {/* PDF certificate preview */}
-                {isPdf ? (
-                  <div className="flex min-h-[150px] flex-col items-center justify-center gap-3 rounded-xl border border-[color:var(--line)] bg-[color:var(--bg)] p-5 text-center">
-                    <span className="text-4xl" aria-hidden="true">
-                      📄
+                <div className="relative -mx-6 -mb-6 mt-6 min-h-[220px] flex-1 overflow-hidden bg-[color:var(--bg)] sm:-mx-7 sm:-mb-7">
+                  {achievement.image && isImageSource(achievement.image) ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- runtime-uploaded sources
+                    <img
+                      className="absolute inset-0 size-full object-cover"
+                      src={achievement.image}
+                      alt=""
+                      loading="lazy"
+                    />
+                  ) : (
+                    <span
+                      className="absolute -right-2 -bottom-8 font-[family-name:var(--display)] text-[6rem] leading-none font-bold tracking-[-0.08em] text-[color-mix(in_srgb,var(--g2)_22%,transparent)] sm:text-[7rem]"
+                      aria-hidden="true">
+                      {(achievement.issuer || achievement.title)
+                        .slice(0, 3)
+                        .toUpperCase()}
                     </span>
-
-                    <p className="m-0 font-semibold">PDF Certificate</p>
-
-                    <p className="m-0 text-sm text-[color:var(--muted)]">
-                      Open or download this certificate.
-                    </p>
-                  </div>
-                ) : null}
-
-                {/* Certificate actions */}
-                {certificateUrl ? (
-                  <div className="mt-auto flex flex-wrap items-center gap-4 pt-2">
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                  <span className="absolute top-4 left-4 rounded-full border border-white/20 bg-black/45 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-white backdrop-blur-sm">
+                    {isPdf ? 'PDF CERTIFICATE' : 'CERTIFICATION'}
+                  </span>
+                  {certificateUrl && certificateUrl !== '#' ? (
                     <a
-                      className="font-semibold text-[color:var(--g2)] no-underline hover:underline"
+                      className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium text-white/90 backdrop-blur-md transition hover:border-white/35 hover:bg-white/20 sm:bottom-4 sm:left-4"
                       href={certificateUrl}
                       target="_blank"
-                      rel="noopener noreferrer">
-                      {isPdf ? 'View PDF' : 'View certificate'}
+                      rel="noopener noreferrer"
+                      aria-label={`View certificate for ${achievement.title} in a new tab`}>
+                      View Certificate
+                      <span className="text-[10px] opacity-70">
+                        <ArrowIcon />
+                      </span>
                     </a>
-
-                    {isPdf ? (
-                      <a
-                        className="font-semibold text-[color:var(--muted)] no-underline hover:text-[color:var(--g2)]"
-                        href={certificateUrl}
-                        download>
-                        Download PDF
-                      </a>
-                    ) : null}
-                  </div>
-                ) : null}
+                  ) : null}
+                </div>
               </Reveal>
             );
           })
