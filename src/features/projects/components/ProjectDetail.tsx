@@ -2,8 +2,11 @@ import Link from 'next/link';
 
 import { safeUrl } from '@/lib/utils';
 import type { Project } from '../types';
+import ProjectGallery from './ProjectGallery';
 
 export default function ProjectDetailsPage({ project }: { project: Project }) {
+  const images = project.images ?? [project.image ?? '', '', '', ''];
+
   return (
     <section className="min-h-[60vh] pt-[clamp(3.5rem,7vw,6rem)]">
       <Link
@@ -13,12 +16,12 @@ export default function ProjectDetailsPage({ project }: { project: Project }) {
       </Link>
 
       <article className="overflow-hidden rounded-[28px] border border-[color:var(--line)] bg-[color:var(--card)] p-[clamp(1.4rem,3vw,2.2rem)]">
-        {project.image ? (
+        {images[0] ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             className="block max-h-[min(75vh,650px)] w-full rounded-[20px] object-cover"
-            src={project.image}
-            alt={`${project.title} project`}
+            src={images[0]}
+            alt={`${project.title} main project image`}
           />
         ) : null}
 
@@ -48,6 +51,13 @@ export default function ProjectDetailsPage({ project }: { project: Project }) {
               ))}
             </ul>
           ) : null}
+
+          <div className="mt-8">
+            <ProjectGallery
+              images={[images[1], images[2], images[3]]}
+              title={project.title}
+            />
+          </div>
 
           <div className="mt-6 flex flex-wrap gap-2.5">
             {project.demo ? (

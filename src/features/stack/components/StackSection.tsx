@@ -44,8 +44,8 @@ function Track({
 
   const animationClass =
     direction === 'up'
-      ? 'animate-[stack-scroll-up_24s_linear_infinite]'
-      : 'animate-[stack-scroll-down_24s_linear_infinite]';
+      ? 'animate-[stack-scroll-up_11s_linear_infinite]'
+      : 'animate-[stack-scroll-down_11s_linear_infinite]';
 
   return (
     <div

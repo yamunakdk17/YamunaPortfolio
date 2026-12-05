@@ -95,5 +95,6 @@ Run `npm run typecheck`, `npm run build`, and inspect `/api/health` after config
 ## Notes
 
 - Profile, hero, and admin-managed portfolio collections come from MySQL. The Services cards are static in `src/features/about/components/ServicesSection.tsx`; section headings, marquee copy, and decorative skill-ring copy live in `src/features/site/config.ts`.
+- Projects store four image paths: the existing `image` column remains the main card image, and startup migrations add `image_2`, `image_3`, and `image_4` for the detail gallery.
 - Existing files in `uploads/` are the images and CV from the previous project.
 - Customize panel (Ctrl/Cmd + Shift + E, `?edit`, or double-click the footer copyright) keeps the browser-only look and feature toggles.

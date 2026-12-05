@@ -76,10 +76,9 @@ export default function ServicesSection() {
   return (
     <section className="pt-[clamp(3.5rem,7vw,6rem)]" id={sec.id}>
       <SectionHead sec={sec} />
-
-      <Reveal className="mx-auto grid w-full grid-cols-1 justify-items-center gap-x-4 gap-y-8 px-2 sm:px-4 md:grid-cols-2 md:gap-x-6 md:gap-y-6 lg:gap-x-3 lg:gap-y-3">
+      <Reveal className="mx-auto grid w-full grid-cols-1 justify-items-center gap-x-0 gap-y-10 px-2 sm:px-4 md:grid-cols-2 md:gap-x-1 md:gap-y-12 lg:gap-x-4">
         {SERVICES.map((service) => (
-          <div key={service.title} className="w-full flex justify-center">
+          <div key={service.title} className="w-full min-w-0">
             <ServiceCard {...service} />
           </div>
         ))}

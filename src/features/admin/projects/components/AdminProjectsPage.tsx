@@ -102,7 +102,7 @@ interface ProjectFormState {
   technologies: string;
   github_url: string;
   project_url: string;
-  image: string;
+  images: [string, string, string, string];
   published: boolean;
 }
 
@@ -112,13 +112,19 @@ const EMPTY_FORM: ProjectFormState = {
   technologies: '',
   github_url: '',
   project_url: '',
-  image: '',
+  images: ['', '', '', ''],
   published: false,
 };
 
 const IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 const MAX_IMAGE_SIZE = 8 * 1024 * 1024;
+const IMAGE_LABELS = [
+  'Main Project Image (Image 1)',
+  'Project Detail Image 1 (Image 2)',
+  'Project Detail Image 2 (Image 3)',
+  'Project Detail Image 3 (Image 4)',
+] as const;
 
 // --------------------------------------------------
 // HELPERS
@@ -126,6 +132,7 @@ const MAX_IMAGE_SIZE = 8 * 1024 * 1024;
 
 function getProjectForm(project?: Project | null): ProjectFormState {
   if (!project) return { ...EMPTY_FORM };
+  const images = project.images ?? [project.image ?? '', '', '', ''];
 
   return {
     title: project.title ?? '',
@@ -133,7 +140,7 @@ function getProjectForm(project?: Project | null): ProjectFormState {
     technologies: project.tags?.join(', ') ?? '',
     github_url: project.code ?? '',
     project_url: project.demo ?? '',
-    image: project.image ?? '',
+    images: [images[0] ?? '', images[1] ?? '', images[2] ?? '', images[3] ?? ''],
     published: Boolean(project.published),
   };
 }
@@ -161,7 +168,12 @@ function ProjectFormDialog({
   const [form, setForm] = useState<ProjectFormState>(() => getProjectForm(project));
 
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
+  const [uploading, setUploading] = useState<[boolean, boolean, boolean, boolean]>([
+    false,
+    false,
+    false,
+    false,
+  ]);
 
   const isEditing = Boolean(project);
 
@@ -178,8 +190,23 @@ function ProjectFormDialog({
     }));
   };
 
-  // IMAGE UPLOAD
-  const handleImageUpload = async (event: ChangeEvent<HTMLInputElement>) => {
+  const updateImage = (index: number, value: string) => {
+    setForm((current) => {
+      const images: [string, string, string, string] = [...current.images];
+      images[index] = value;
+      return { ...current, images };
+    });
+  };
+
+  const setImageUploading = (index: number, value: boolean) => {
+    setUploading((current) => {
+      const next: [boolean, boolean, boolean, boolean] = [...current];
+      next[index] = value;
+      return next;
+    });
+  };
+
+  const handleImageUpload = async (index: number, event: ChangeEvent<HTMLInputElement>) => {
     const input = event.currentTarget;
     const file = input.files?.[0];
 
@@ -201,19 +228,19 @@ function ProjectFormDialog({
       return;
     }
 
-    setUploading(true);
+    setImageUploading(index, true);
 
     try {
       const imageData = await fileToDataUrl(file);
       const result = await uploadImage(imageData);
 
-      updateField('image', result.url);
+      updateImage(index, result.url);
 
-      toast.success('Image uploaded successfully.');
+      toast.success(`Project Image ${index + 1} uploaded successfully.`);
     } catch (error) {
       toast.error(getErrorMessage(error, 'Image upload failed.'));
     } finally {
-      setUploading(false);
+      setImageUploading(index, false);
       input.value = '';
     }
   };
@@ -222,7 +249,7 @@ function ProjectFormDialog({
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (saving || uploading) return;
+    if (saving || uploading.some(Boolean)) return;
 
     const title = form.title.trim();
     const description = form.description.trim();
@@ -237,6 +264,12 @@ function ProjectFormDialog({
       return;
     }
 
+    const images: [string, string, string, string] = [
+      form.images[0].trim(),
+      form.images[1].trim(),
+      form.images[2].trim(),
+      form.images[3].trim(),
+    ];
     const payload: ProjectInput = {
       title,
       description,
@@ -246,7 +279,8 @@ function ProjectFormDialog({
         .filter(Boolean),
       github_url: form.github_url.trim(),
       project_url: form.project_url.trim(),
-      image: form.image.trim(),
+      image: images[0],
+      images,
       published: form.published,
     };
 
@@ -350,49 +384,57 @@ function ProjectFormDialog({
 
           <Separator />
 
-          {/* IMAGE */}
-          <div className="space-y-3">
-            <label htmlFor="project-image" className="text-sm font-medium">
-              Project image
-            </label>
+          {/* PROJECT IMAGES */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-medium">Project images</h3>
 
-            <div className="flex items-center gap-2">
-              <ImagePlus className="size-4 text-muted-foreground" />
+            {form.images.map((image, index) => (
+              <div className="space-y-3 rounded-lg border p-4" key={index}>
+                <label htmlFor={`project-image-${index + 1}`} className="text-sm font-medium">
+                  {IMAGE_LABELS[index]}
+                </label>
 
-              <Input
-                id="project-image"
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                disabled={uploading}
-                onChange={handleImageUpload}
-              />
-            </div>
-
-            <p className="text-xs text-muted-foreground">
-              JPG, PNG or WEBP. Maximum size 8 MB.
-            </p>
-
-            {uploading && <Badge variant="secondary">Uploading image...</Badge>}
-
-            {form.image && (
-              <div className="space-y-2">
-                <div className="overflow-hidden rounded-lg border">
-                  <img
-                    src={form.image}
-                    alt="Project preview"
-                    className="h-48 w-full object-cover"
+                <div className="flex items-center gap-2">
+                  <ImagePlus className="size-4 text-muted-foreground" />
+                  <Input
+                    id={`project-image-${index + 1}`}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    disabled={saving || uploading[index]}
+                    onChange={(event) => handleImageUpload(index, event)}
                   />
                 </div>
 
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  onClick={() => updateField('image', '')}>
-                  Remove image
-                </Button>
+                <p className="text-xs text-muted-foreground">
+                  JPG, PNG or WEBP. Maximum size 8 MB.
+                </p>
+
+                {uploading[index] && <Badge variant="secondary">Uploading image...</Badge>}
+
+                {image ? (
+                  <div className="space-y-2">
+                    <div className="overflow-hidden rounded-lg border">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={image}
+                        alt={`Project Image ${index + 1} preview`}
+                        className="h-48 w-full object-cover"
+                      />
+                    </div>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      disabled={saving || uploading[index]}
+                      onClick={() => updateImage(index, '')}>
+                      Remove image
+                    </Button>
+                  </div>
+                ) : (
+                  <p className="text-xs text-muted-foreground">No image selected.</p>
+                )}
               </div>
-            )}
+            ))}
           </div>
 
           <Separator />
@@ -460,12 +502,12 @@ function ProjectFormDialog({
             <Button
               type="button"
               variant="outline"
-              disabled={saving || uploading}
+              disabled={saving || uploading.some(Boolean)}
               onClick={() => onOpenChange(false)}>
               Cancel
             </Button>
 
-            <Button type="submit" disabled={saving || uploading}>
+            <Button type="submit" disabled={saving || uploading.some(Boolean)}>
               {saving ? 'Saving...' : isEditing ? 'Update project' : 'Create project'}
 
               {!saving && <ArrowIcon />}

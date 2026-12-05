@@ -1,5 +1,17 @@
 import { z } from 'zod';
 
+const imagePath = z
+  .string()
+  .trim()
+  .max(255)
+  .refine(
+    (value) =>
+      !value ||
+      (!/^blob:|^data:/i.test(value) &&
+        (/^\/uploads\/[a-zA-Z0-9._-]+$/.test(value) || /^https?:\/\//i.test(value))),
+    'Project images must be uploaded image paths or valid HTTP(S) URLs.',
+  );
+
 const webUrl = z
   .string()
   .trim()
@@ -22,21 +34,14 @@ export const projectSchema = z.object({
     .max(30)
     .default([])
     .transform((items) => items.filter(Boolean)),
-  image: z
-    .string()
-    .trim()
-    .max(255)
-    .default('')
-    .refine(
-      (value) =>
-        !value ||
-        (!/^blob:|^data:/i.test(value) &&
-          (/^\/uploads\/[a-zA-Z0-9._-]+$/.test(value) || /^https?:\/\//i.test(value))),
-      'Project image must be an uploaded image path or a valid HTTP(S) URL.',
-    ),
+  image: imagePath.default(''),
+  images: z.tuple([imagePath, imagePath, imagePath, imagePath]).optional(),
   project_url: webUrl.default(''),
   github_url: webUrl.default(''),
   published: z.boolean().default(false),
+}).transform(({ image, images, ...project }) => {
+  const projectImages = images ?? [image, '', '', ''];
+  return { ...project, image: projectImages[0], images: projectImages };
 });
 
 export const publishSchema = z.object({

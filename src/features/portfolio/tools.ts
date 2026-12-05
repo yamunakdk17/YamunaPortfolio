@@ -23,7 +23,12 @@ export function buildStack(tools: Tool[], previous: StackGroup[] = []): StackGro
     .forEach((tool) => {
       let group = groups.find((entry) => entry.name === tool.category);
       if (!group) {
-        group = { id: ids.get(tool.category) || '', name: tool.category, side: tool.side, items: [] };
+        group = {
+          id: ids.get(tool.category) || '',
+          name: tool.category,
+          side: tool.side,
+          items: [],
+        };
         groups.push(group);
       }
       group.items.push(tool.name);
@@ -32,7 +37,7 @@ export function buildStack(tools: Tool[], previous: StackGroup[] = []): StackGro
 }
 
 export const TOOL_BADGES: Record<string, [string, string]> = {
-  React: ['Re', '#4fd1ee'],
+  React: ['Re', '#61dafb'],
   'React Router': ['RR', '#f4616d'],
   Redux: ['Rx', '#9a6bdc'],
   'Tailwind CSS': ['Tw', '#38bdf8'],
@@ -40,7 +45,7 @@ export const TOOL_BADGES: Record<string, [string, string]> = {
   TypeScript: ['TS', '#3b82f6'],
   HTML5: ['H5', '#f06529'],
   CSS3: ['C3', '#3b82f6'],
-  'Node.js': ['No', '#6cc24a'],
+  'Node.js': ['No', '#339933'],
   Express: ['Ex', '#a0a8ba'],
   MySQL: ['My', '#3d9bd0'],
   MongoDB: ['Mg', '#4fb45a'],

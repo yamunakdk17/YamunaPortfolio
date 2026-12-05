@@ -54,7 +54,10 @@ export async function removeUploadIfUnused(url: string): Promise<void> {
   try {
     const db = await getDb();
     if (db.kind === 'mysql') {
-      const [projects] = await db.pool.query<Row[]>('SELECT id FROM projects WHERE image = ? LIMIT 1', [url]);
+      const [projects] = await db.pool.query<Row[]>(
+        'SELECT id FROM projects WHERE image = ? OR image_2 = ? OR image_3 = ? OR image_4 = ? LIMIT 1',
+        [url, url, url, url],
+      );
       const [profile] = await db.pool.query<Row[]>('SELECT id FROM profile WHERE image_url = ? LIMIT 1', [url]);
       const [certifications] = await db.pool.query<Row[]>(
         'SELECT id FROM certifications WHERE certificate_image = ? OR certificate_url = ? LIMIT 1',
@@ -67,7 +70,8 @@ export async function removeUploadIfUnused(url: string): Promise<void> {
       if (projects.length || profile.length || certifications.length || cv.length) return;
     } else {
       const store = await readJsonStore();
-      const referenced = store.projects.some((project) => project.image === url)
+      const referenced = store.projects.some((project) =>
+        project.image === url || project.images?.includes(url))
         || store.heroProfile?.imageUrl === url
         || store.achievements.some((achievement) => achievement.image === url || achievement.url === url)
         || store.siteSettings?.cvUrl === url;

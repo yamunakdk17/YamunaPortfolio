@@ -4,7 +4,7 @@ import { readJsonStore, writeJsonStore } from '@/lib/db/json-store';
 import { HttpError } from '@/lib/http';
 import { slugify } from '@/lib/utils';
 import { removeUploadIfUnused } from '@/lib/uploads';
-import type { Project, ProjectInput } from '../types';
+import type { Project, ProjectImages, ProjectInput } from '../types';
 
 const notFound = () => new HttpError(404, 'Project not found.');
 const makeSlug = (title: string, id: string) => `${slugify(title)}-${id.slice(0, 8)}`;
@@ -22,25 +22,35 @@ function parseTags(value: unknown): string[] {
   return [];
 }
 
-const fromRow = (row: Row): Project => ({
-  id: row.id,
-  title: row.title,
-  slug: row.slug,
-  description: row.description,
-  image: row.image || '',
-  tags: parseTags(row.technologies),
-  demo: row.project_url || '',
-  code: row.github_url || '',
-  published: !!row.is_published,
-  createdAt: row.created_at ? new Date(row.created_at).toISOString() : undefined,
-});
+const fromRow = (row: Row): Project => {
+  const images: ProjectImages = [
+    row.image || '',
+    row.image_2 || '',
+    row.image_3 || '',
+    row.image_4 || '',
+  ];
+  return {
+    id: row.id,
+    title: row.title,
+    slug: row.slug,
+    description: row.description,
+    image: images[0],
+    images,
+    tags: parseTags(row.technologies),
+    demo: row.project_url || '',
+    code: row.github_url || '',
+    published: !!row.is_published,
+    createdAt: row.created_at ? new Date(row.created_at).toISOString() : undefined,
+  };
+};
 
 const fromInput = (id: string, input: ProjectInput): Project => ({
   id,
   title: input.title,
   slug: makeSlug(input.title, id),
   description: input.description,
-  image: input.image,
+  image: input.images[0],
+  images: input.images,
   tags: input.technologies,
   demo: input.project_url,
   code: input.github_url,
@@ -62,6 +72,13 @@ export async function listProjects(options: { publishedOnly?: boolean } = {}): P
     projects = (await readJsonStore()).projects.map((project) => ({
       ...project,
       slug: project.slug || slugify(project.title),
+      image: project.images?.[0] ?? project.image ?? '',
+      images: [
+        project.images?.[0] ?? project.image ?? '',
+        project.images?.[1] ?? '',
+        project.images?.[2] ?? '',
+        project.images?.[3] ?? '',
+      ],
       tags: Array.isArray(project.tags) ? project.tags : [],
     }));
     if (options.publishedOnly) projects = projects.filter((project) => project.published === true);
@@ -90,14 +107,14 @@ export async function createProject(input: ProjectInput): Promise<Project> {
   const db = await getDb();
   if (db.kind === 'mysql') {
     await db.pool.query(
-      `INSERT INTO projects (id, title, slug, description, image, technologies, project_url, github_url, is_published)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO projects (id, title, slug, description, image, image_2, image_3, image_4, technologies, project_url, github_url, is_published)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         project.id,
         project.title,
         project.slug,
         project.description,
-        project.image,
+        ...project.images,
         JSON.stringify(project.tags),
         project.demo,
         project.code,
@@ -119,13 +136,13 @@ export async function updateProject(id: string, input: ProjectInput): Promise<Pr
   const db = await getDb();
   if (db.kind === 'mysql') {
     await db.pool.query(
-      `UPDATE projects SET title = ?, slug = ?, description = ?, image = ?, technologies = ?,
+      `UPDATE projects SET title = ?, slug = ?, description = ?, image = ?, image_2 = ?, image_3 = ?, image_4 = ?, technologies = ?,
        project_url = ?, github_url = ?, is_published = ? WHERE id = ?`,
       [
         project.title,
         project.slug,
         project.description,
-        project.image,
+        ...project.images,
         JSON.stringify(project.tags),
         project.demo,
         project.code,
@@ -140,7 +157,10 @@ export async function updateProject(id: string, input: ProjectInput): Promise<Pr
     store.projects[index] = { ...store.projects[index], ...project };
     await writeJsonStore(store);
   }
-  if (previous.image && previous.image !== project.image) await removeUploadIfUnused(previous.image);
+  const currentImages = new Set(project.images);
+  for (const image of new Set(previous.images)) {
+    if (image && !currentImages.has(image)) await removeUploadIfUnused(image);
+  }
   return project;
 }
 
@@ -181,5 +201,7 @@ export async function deleteProject(id: string): Promise<void> {
     if (store.projects.length === before) throw notFound();
     await writeJsonStore(store);
   }
-  if (previous.image) await removeUploadIfUnused(previous.image);
+  for (const image of new Set(previous.images)) {
+    if (image) await removeUploadIfUnused(image);
+  }
 }
